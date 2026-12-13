@@ -183,7 +183,7 @@ footer{padding:clamp(72px,10vw,128px) 0 40px;color:var(--faint);font-size:.875re
   <section class="wrap block" aria-labelledby="breaks">
     <h2 id="breaks">Where it breaks</h2>
     <div class="split">
-      <p class="lede">Musicians judge a model on deliverables: does the hit land on the logo, is it in the key I asked for, does the :15 actually end? SA3’s published evaluation is FAD and CLAP, which measure none of that. So I tested it the way my clients would.</p>
+      <p class="lede">Musicians judge a model on deliverables: does the hit land on the logo, is it in the key I asked for, does the :15 actually end? SA3’s paper reports FAD, CLAP and a 14-person listening test for quality and musicality; none of those asks whether the hit lands on the logo. So I tested it the way my clients would.</p>
       <div class="prose">
         <p>I set ten anonymized briefs modeled on the kind of work I do: a :30 car spot, sonic logo, trailer build, library cue, cutdowns, loop bed, TV promo, podcast intro/outro, in-store track and a stem remix. I ran SA3 Medium (open weights, official MLX runtime on a MacBook Pro M1 Max, 8 steps, CFG 1, seeds 11/22/33) for 144 renders.</p>
         <p>Each lead was measured first, then checked by ear. <strong>A failure counts only when both agree.</strong> Limits: Medium only, the metrics are heuristics, and I listened to 2–3 files per brief. Every listening result here comes from one listener, me, and the numbers are small.</p>
@@ -413,7 +413,7 @@ footer{padding:clamp(72px,10vw,128px) 0 40px;color:var(--faint);font-size:.875re
       <li><b>Hits on the frame</b>Landing a hit at a timestamp is everyday sync work, and 0 of 12 landed. Inpainting already takes timestamps; I’d make hit times a real control.</li>
       <li><b>Room as its own control</b>My LoRA shows instrument and room fuse when the data has one room. Recording the same player in two rooms, each captioned, is a cheap recipe for artist LoRAs.</li>
       <li><b>A training fix, and evidence for a known issue</b>The trainer’s documented default crop for Medium is about 380 s, so it pads short clips about 19×. Fitting the crop made my small-dataset LoRA train more than 10× faster. Separately, the Mac runtime’s WAV writer clamps the 65% of renders that peak over full scale. That is already reported upstream (<a href="https://github.com/Stability-AI/stable-audio-3/issues/78" rel="noopener">#78</a>, with a limiter in review); my 144 measured renders and a blind ABX at matched gain add evidence for it.</li>
-      <li><b>Evals musicians recognize</b>Endings, key, hit timing and cutdowns, next to FAD and CLAP, with a blind ear check before anything is called a defect.</li>
+      <li><b>Evals musicians recognize</b>Endings, key, hit timing and cutdowns, next to the paper’s FAD, CLAP and listening scores, with a blind ear check before anything is called a defect.</li>
     </ul>
   </section>
 
