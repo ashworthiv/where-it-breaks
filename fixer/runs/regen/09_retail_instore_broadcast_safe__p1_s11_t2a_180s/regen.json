@@ -1,0 +1,62 @@
+{
+ "source": "audit/outputs/09_retail_instore_broadcast_safe/p1_s11_t2a_180s.wav",
+ "prompt": "Feel-good nu-disco instrumental, 115 BPM, A minor, funky bass, disco strings, four-on-the-floor, no vocals",
+ "source_seed": 11,
+ "duration": 180.0,
+ "model": "SA3 medium, MLX, float out",
+ "crossfade_ms": 20.0,
+ "regions": [
+  {
+   "index": 0,
+   "types": [
+    "hf_collapse"
+   ],
+   "frames": [
+    879,
+    883
+   ],
+   "start_s": 81.6414,
+   "end_s": 82.0129,
+   "seed": 1011,
+   "level_match_gain": 0.9882,
+   "render_peak": 1.7052,
+   "cmd": "fixer/sa3_float.py --dit medium --decoder same-l --prompt Feel-good nu-disco instrumental, 115 BPM, A minor, funky bass, disco strings, four-on-the-floor, no vocals --init-audio audit/outputs/09_retail_instore_broadcast_safe/p1_s11_t2a_180s.wav --inpaint-range 81.641361,82.012880 --seconds 180 --seed 1011 --out fixer/runs/regen/09_retail_instore_broadcast_safe__p1_s11_t2a_180s/regions/r0_render.wav"
+  },
+  {
+   "index": 1,
+   "types": [
+    "hf_collapse",
+    "smear"
+   ],
+   "frames": [
+    1069,
+    1073
+   ],
+   "start_s": 99.2885,
+   "end_s": 99.66,
+   "seed": 1012,
+   "level_match_gain": 0.9903,
+   "render_peak": 1.7052,
+   "cmd": "fixer/sa3_float.py --dit medium --decoder same-l --prompt Feel-good nu-disco instrumental, 115 BPM, A minor, funky bass, disco strings, four-on-the-floor, no vocals --init-audio audit/outputs/09_retail_instore_broadcast_safe/p1_s11_t2a_180s.wav --inpaint-range 99.288526,99.660045 --seconds 180 --seed 1012 --out fixer/runs/regen/09_retail_instore_broadcast_safe__p1_s11_t2a_180s/regions/r1_render.wav"
+  },
+  {
+   "index": 2,
+   "types": [
+    "hf_collapse",
+    "smear"
+   ],
+   "frames": [
+    1102,
+    1107
+   ],
+   "start_s": 102.3536,
+   "end_s": 102.818,
+   "seed": 1013,
+   "level_match_gain": 0.9923,
+   "render_peak": 1.7052,
+   "cmd": "fixer/sa3_float.py --dit medium --decoder same-l --prompt Feel-good nu-disco instrumental, 115 BPM, A minor, funky bass, disco strings, four-on-the-floor, no vocals --init-audio audit/outputs/09_retail_instore_broadcast_safe/p1_s11_t2a_180s.wav --inpaint-range 102.353560,102.817959 --seconds 180 --seed 1013 --out fixer/runs/regen/09_retail_instore_broadcast_safe__p1_s11_t2a_180s/regions/r2_render.wav"
+  }
+ ],
+ "listen_gain_db": -4.14,
+ "fixed_peak": 1.4361
+}

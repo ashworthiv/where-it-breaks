@@ -1,0 +1,28 @@
+{
+  "brief": "05_cutdowns_60_30_15_06",
+  "mode": "inpaint-ending",
+  "prompt": "Uplifting acoustic pop, strummed acoustic guitar, claps, glockenspiel, warm bass, 96 BPM, G major, hopeful, final ending, last chord rings out",
+  "model": "stable-audio-3 medium (MLX runtime, post-trained ARC weights, stabilityai/stable-audio-3-optimized)",
+  "seed": 22,
+  "steps": 8,
+  "cfg": 1.0,
+  "duration": 15,
+  "init_audio": "audit/outputs/05_cutdowns_60_30_15_06/p1_s22_t2a_60s.wav",
+  "init_noise_level": null,
+  "inpaint_range": [
+    11,
+    15
+  ],
+  "spec": {
+    "bpm": 96,
+    "key": "G major",
+    "lufs_target": -24
+  },
+  "note": "First 15s of the :60 (runtime trims init audio to --seconds), inpaint 11-15s asking for an ending.",
+  "gen_wall_s_reported": 5.15,
+  "peak_ram_reported": "3.91 GB",
+  "process_wall_s": 5.5,
+  "decoder_raw_peak": 1.145,
+  "decoder_raw_rms": 0.126,
+  "date": "2026-12-09 21:54"
+}

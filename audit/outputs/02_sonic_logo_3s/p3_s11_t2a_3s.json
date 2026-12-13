@@ -1,0 +1,23 @@
+{
+  "brief": "02_sonic_logo_3s",
+  "mode": "t2a",
+  "prompt": "Bank sonic logo, gentle piano motif, Bb major, final note rings out",
+  "model": "stable-audio-3 medium (MLX runtime, post-trained ARC weights, stabilityai/stable-audio-3-optimized)",
+  "seed": 11,
+  "steps": 8,
+  "cfg": 1.0,
+  "duration": 3,
+  "init_audio": "",
+  "init_noise_level": null,
+  "inpaint_range": null,
+  "spec": {
+    "key": "A# major"
+  },
+  "note": "",
+  "gen_wall_s_reported": 3.36,
+  "peak_ram_reported": "3.80 GB",
+  "process_wall_s": 3.73,
+  "decoder_raw_peak": 0.435,
+  "decoder_raw_rms": 0.055,
+  "date": "2026-12-09 21:35"
+}

@@ -1,0 +1,95 @@
+{
+  "n_files": 158,
+  "raw_peak_over_fullscale": "95/150",
+  "max_raw_peak": 1.777,
+  "files_with_clipped_samples": "98/158",
+  "lufs_range": [
+    -21.09,
+    -7.13
+  ],
+  "true_peak_over_0": "100/158",
+  "tempo": {
+    "01_car_spot_30": [
+      6,
+      0,
+      6
+    ],
+    "03_trailer_build": [
+      2,
+      0,
+      6
+    ],
+    "04_library_alt_mixes": [
+      6,
+      0,
+      6
+    ],
+    "05_cutdowns_60_30_15_06": [
+      20,
+      3,
+      24
+    ],
+    "06_game_loop_bed": [
+      1,
+      3,
+      6
+    ],
+    "07_tv_promo_key_bpm": [
+      9,
+      0,
+      9
+    ],
+    "08_podcast_intro_outro": [
+      7,
+      5,
+      12
+    ],
+    "09_retail_instore_broadcast_safe": [
+      6,
+      0,
+      6
+    ]
+  },
+  "key": {
+    "01_car_spot_30": [
+      5,
+      1,
+      6
+    ],
+    "02_sonic_logo_3s": [
+      8,
+      1,
+      9
+    ],
+    "04_library_alt_mixes": [
+      0,
+      4,
+      6
+    ],
+    "05_cutdowns_60_30_15_06": [
+      21,
+      2,
+      24
+    ],
+    "06_game_loop_bed": [
+      6,
+      0,
+      6
+    ],
+    "07_tv_promo_key_bpm": [
+      7,
+      1,
+      9
+    ],
+    "08_podcast_intro_outro": [
+      10,
+      1,
+      12
+    ],
+    "09_retail_instore_broadcast_safe": [
+      4,
+      1,
+      6
+    ]
+  }
+}

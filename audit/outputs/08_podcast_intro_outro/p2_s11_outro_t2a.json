@@ -1,0 +1,25 @@
+{
+  "brief": "08_podcast_intro_outro",
+  "mode": "t2a-outro",
+  "prompt": "Warm jazzy lo-fi podcast theme, Rhodes, double bass, brush kit, 90 BPM, F major, podcast outro with a longer ending",
+  "model": "stable-audio-3 medium (MLX runtime, post-trained ARC weights, stabilityai/stable-audio-3-optimized)",
+  "seed": 11,
+  "steps": 8,
+  "cfg": 1.0,
+  "duration": 30,
+  "init_audio": "",
+  "init_noise_level": null,
+  "inpaint_range": null,
+  "spec": {
+    "bpm": 90,
+    "key": "F major",
+    "lufs_target": -16
+  },
+  "note": "",
+  "gen_wall_s_reported": 5.56,
+  "peak_ram_reported": "3.89 GB",
+  "process_wall_s": 5.96,
+  "decoder_raw_peak": 0.788,
+  "decoder_raw_rms": 0.135,
+  "date": "2026-12-09 21:48"
+}

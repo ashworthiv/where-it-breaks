@@ -1,0 +1,25 @@
+{
+  "brief": "05_cutdowns_60_30_15_06",
+  "mode": "t2a-variable-length",
+  "prompt": "Feel-good acoustic pop for a telecom ad, ukulele and acoustic guitar, hand claps, 96 BPM, G major, catchy hook",
+  "model": "stable-audio-3 medium (MLX runtime, post-trained ARC weights, stabilityai/stable-audio-3-optimized)",
+  "seed": 33,
+  "steps": 8,
+  "cfg": 1.0,
+  "duration": 15,
+  "init_audio": "",
+  "init_noise_level": null,
+  "inpaint_range": null,
+  "spec": {
+    "bpm": 96,
+    "key": "G major",
+    "lufs_target": -24
+  },
+  "note": "Same prompt+seed, shorter duration (variable-length generation).",
+  "gen_wall_s_reported": 4.16,
+  "peak_ram_reported": "3.96 GB",
+  "process_wall_s": 4.5,
+  "decoder_raw_peak": 1.05,
+  "decoder_raw_rms": 0.128,
+  "date": "2026-12-09 21:44"
+}

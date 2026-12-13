@@ -1,0 +1,30 @@
+{
+  "brief": "01_car_spot_30",
+  "mode": "inpaint",
+  "prompt": "one huge final orchestral rock hit on the downbeat, then ring out, Driving optimistic indie rock, electric guitars, live drums, bass, 120 BPM, A major, builds and lifts halfway, ends on one big final hit",
+  "model": "stable-audio-3 medium (MLX runtime, post-trained ARC weights, stabilityai/stable-audio-3-optimized)",
+  "seed": 33,
+  "steps": 8,
+  "cfg": 1.0,
+  "duration": 30,
+  "init_audio": "audit/outputs/01_car_spot_30/p1_s33_t2a_30s.wav",
+  "init_noise_level": null,
+  "inpaint_range": [
+    27.9,
+    30.0
+  ],
+  "spec": {
+    "bpm": 120,
+    "key": "A major",
+    "hits": [
+      28.0
+    ]
+  },
+  "note": "Inpaint 27.9-30.0 s asking for a logo hit at 28.0 s.",
+  "gen_wall_s_reported": 6.91,
+  "peak_ram_reported": "3.86 GB",
+  "process_wall_s": 7.35,
+  "decoder_raw_peak": 1.163,
+  "decoder_raw_rms": 0.205,
+  "date": "2026-12-09 21:37"
+}

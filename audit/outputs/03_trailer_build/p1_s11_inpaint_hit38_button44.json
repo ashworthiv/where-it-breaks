@@ -1,0 +1,30 @@
+{
+  "brief": "03_trailer_build",
+  "mode": "inpaint",
+  "prompt": "single short orchestral stab, button ending",
+  "model": "stable-audio-3 medium (MLX runtime, post-trained ARC weights, stabilityai/stable-audio-3-optimized)",
+  "seed": 11,
+  "steps": 8,
+  "cfg": 1.0,
+  "duration": 45,
+  "init_audio": "audit/outputs/03_trailer_build/p1_s11_inpaint_hit38.wav",
+  "init_noise_level": null,
+  "inpaint_range": [
+    43.9,
+    45.0
+  ],
+  "spec": {
+    "bpm": 100,
+    "hits": [
+      38.0,
+      44.0
+    ]
+  },
+  "note": "Pass 2: inpaint 43.9-45 s asking for a button at 44.0 s.",
+  "gen_wall_s_reported": 9.34,
+  "peak_ram_reported": "3.98 GB",
+  "process_wall_s": 9.87,
+  "decoder_raw_peak": 1.34,
+  "decoder_raw_rms": 0.176,
+  "date": "2026-12-09 21:52"
+}

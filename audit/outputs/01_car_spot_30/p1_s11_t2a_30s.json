@@ -1,0 +1,27 @@
+{
+  "brief": "01_car_spot_30",
+  "mode": "t2a",
+  "prompt": "Driving optimistic indie rock, electric guitars, live drums, bass, 120 BPM, A major, builds and lifts halfway, ends on one big final hit",
+  "model": "stable-audio-3 medium (MLX runtime, post-trained ARC weights, stabilityai/stable-audio-3-optimized)",
+  "seed": 11,
+  "steps": 8,
+  "cfg": 1.0,
+  "duration": 30,
+  "init_audio": "",
+  "init_noise_level": null,
+  "inpaint_range": null,
+  "spec": {
+    "bpm": 120,
+    "key": "A major",
+    "hits": [
+      28.0
+    ]
+  },
+  "note": "",
+  "gen_wall_s_reported": 5.74,
+  "peak_ram_reported": "3.89 GB",
+  "process_wall_s": 6.16,
+  "decoder_raw_peak": 1.257,
+  "decoder_raw_rms": 0.184,
+  "date": "2026-12-09 21:35"
+}

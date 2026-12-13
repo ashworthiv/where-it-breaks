@@ -1,0 +1,25 @@
+{
+  "brief": "06_game_loop_bed",
+  "mode": "t2a",
+  "prompt": "Calm video game background loop, fingerpicked guitar, wooden flute, soft shaker, 84 BPM, D major",
+  "model": "stable-audio-3 medium (MLX runtime, post-trained ARC weights, stabilityai/stable-audio-3-optimized)",
+  "seed": 11,
+  "steps": 8,
+  "cfg": 1.0,
+  "duration": 120,
+  "init_audio": "",
+  "init_noise_level": null,
+  "inpaint_range": null,
+  "spec": {
+    "bpm": 84,
+    "key": "D major",
+    "loop": true
+  },
+  "note": "",
+  "gen_wall_s_reported": 17.03,
+  "peak_ram_reported": "5.04 GB",
+  "process_wall_s": 17.37,
+  "decoder_raw_peak": 0.578,
+  "decoder_raw_rms": 0.089,
+  "date": "2026-12-09 21:45"
+}

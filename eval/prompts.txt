@@ -1,0 +1,38 @@
+# Fixed eval prompt set. Never edit a prompt once a run has used it. Add new ones at the end with a new id.
+# Format: <id> | <duration_s> | <prompt>
+# Seeds are fixed in scripts/eval_lora.py (11, 22, 33).
+
+[bassoon]
+# 1-6: in-distribution (caption vocabulary, should sound like the training set)
+b01 | 20 | solo bassoon, legato phrase, low register, mezzo-piano, D minor, 72 BPM, warm, close-miked, dry room
+b02 | 20 | solo bassoon, staccato, mid register, mezzo-forte, G major, 108 BPM, playful, close-miked, dry room
+b03 | 20 | solo bassoon, slurred runs, high register, forte, Bb major, 132 BPM, heroic, close-miked, dry room
+b04 | 20 | solo bassoon, long tones, low register, pianissimo, single pitch, rubato, calm, close-miked, dry room
+b05 | 20 | solo bassoon, crescendo swell, mid register, crescendo, E minor, rubato, tense, close-miked, dry room
+b06 | 20 | solo bassoon, bassline, low register, forte, A minor, 96 BPM, comic, close-miked, dry room
+# 7-9: held-out combinations (vocabulary seen, combination not seen; tests generalization vs memorization)
+b07 | 20 | solo bassoon, double-tongued, extreme high register, fortissimo, F# minor, 140 BPM, urgent, close-miked, dry room
+b08 | 20 | solo bassoon, trill, high register, piano, Eb major, rubato, tender, room mic, live room
+b09 | 20 | solo bassoon, legato phrase, full range, mezzo-forte, C minor, 60 BPM, melancholy, stereo pair, live room
+# 10-12: in context (does the LoRA bassoon survive inside a full arrangement?)
+b10 | 30 | playful orchestral underscore for a comedy scene, solo bassoon melody, pizzicato strings, 112 BPM, F major
+b11 | 30 | lo-fi hip hop beat with a solo bassoon lead, dusty drums, warm bass, 84 BPM, D minor
+b12 | 30 | cinematic tension cue, low bassoon ostinato, timpani, low strings, 90 BPM, C minor
+
+[artist]
+# Artist-identity LoRA, trained on my own stems. EDIT these to match the stems once chosen; keep them fixed afterwards.
+# 1-6: in-distribution
+a01 | 30 | indie pop production, electric guitar, electric bass, drum kit, 100 BPM, A major, warm, polished mix
+a02 | 30 | acoustic guitar and mandolin folk-pop, hand claps, 96 BPM, G major, hopeful
+a03 | 30 | ukulele-led upbeat commercial pop, glockenspiel, claps, 120 BPM, C major, bright
+a04 | 30 | moody piano and synth pad ballad, 70 BPM, E minor, intimate
+a05 | 30 | driving indie rock bed, live drums, distorted guitars, 128 BPM, D major, energetic
+a06 | 30 | rhodes and upright bass, brushed drums, 88 BPM, F major, laid-back
+# 7-9: held-out genres (does "my sound" transfer?)
+a07 | 30 | cinematic trailer build, hybrid orchestral, 100 BPM, D minor, tense
+a08 | 30 | nu-disco groove, funky bass, disco strings, 115 BPM, A minor
+a09 | 30 | country-pop, pedal steel, acoustic guitar, 104 BPM, E major
+# 10-12: production-use (real deliverables)
+a10 | 15 | :15 commercial bumper, upbeat pop, clean button ending, 120 BPM, A major
+a11 | 60 | library cue, corporate inspirational, 124 BPM, C major, intro and real ending
+a12 | 30 | loopable background bed, mellow guitar, 84 BPM, D major

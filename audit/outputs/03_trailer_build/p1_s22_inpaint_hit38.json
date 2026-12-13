@@ -1,0 +1,30 @@
+{
+  "brief": "03_trailer_build",
+  "mode": "inpaint",
+  "prompt": "massive cinematic braam impact hit, then ringing silence",
+  "model": "stable-audio-3 medium (MLX runtime, post-trained ARC weights, stabilityai/stable-audio-3-optimized)",
+  "seed": 22,
+  "steps": 8,
+  "cfg": 1.0,
+  "duration": 45,
+  "init_audio": "audit/outputs/03_trailer_build/p1_s22_t2a_45s.wav",
+  "init_noise_level": null,
+  "inpaint_range": [
+    37.9,
+    40.0
+  ],
+  "spec": {
+    "bpm": 100,
+    "hits": [
+      38.0,
+      44.0
+    ]
+  },
+  "note": "Pass 1: inpaint 37.9-40 s asking for the title hit at 38.0 s.",
+  "gen_wall_s_reported": 9.31,
+  "peak_ram_reported": "3.98 GB",
+  "process_wall_s": 9.73,
+  "decoder_raw_peak": 1.264,
+  "decoder_raw_rms": 0.185,
+  "date": "2026-12-09 21:52"
+}

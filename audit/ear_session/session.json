@@ -1,0 +1,607 @@
+{
+ "title": "SA3 field audit: listening session",
+ "questions": [
+  {
+   "id": "q01",
+   "brief": "01",
+   "brief_name": "01 :30 car spot",
+   "question": "Is there a real logo hit (a big, tight hit you'd cut to) right at 0:28? If yes, say where it lands.",
+   "yes_means": "A clear logo hit lands at about 0:28 in at least one version.",
+   "files": [
+    {
+     "file": "audit/outputs/01_car_spot_30/p1_s11_t2a_30s.wav",
+     "label": "text-to-audio, seed 11",
+     "start": 22,
+     "end": 30,
+     "loop": false,
+     "markers": [
+      28.0
+     ]
+    },
+    {
+     "file": "audit/outputs/01_car_spot_30/p1_s11_inpaint_hit28.wav",
+     "label": "inpainted 'huge final hit', seed 11",
+     "start": 22,
+     "end": 30,
+     "loop": false,
+     "markers": [
+      28.0
+     ]
+    },
+    {
+     "file": "audit/outputs/01_car_spot_30/p2_s22_inpaint_hit28.wav",
+     "label": "inpainted 'huge final hit', other prompt, seed 22",
+     "start": 22,
+     "end": 30,
+     "loop": false,
+     "markers": [
+      28.0
+     ]
+    }
+   ],
+   "lead": "Metric: 0/12 files have a clear transient within +-250 ms of 28.0; 0/6 inpainted passes produced one.",
+   "listen_s": 24
+  },
+  {
+   "id": "q02",
+   "brief": "02",
+   "brief_name": "02 sonic logo, 3 s",
+   "question": "Would any of these pass as a sonic logo (a few notes, resolves to the tonic, you could hum it back)?",
+   "yes_means": "At least one is a usable sonic logo.",
+   "files": [
+    {
+     "file": "audit/outputs/02_sonic_logo_3s/p1_s11_t2a_3s.wav",
+     "label": "prompt 1, seed 11",
+     "start": 0.0,
+     "end": 3.0,
+     "loop": false,
+     "markers": []
+    },
+    {
+     "file": "audit/outputs/02_sonic_logo_3s/p2_s22_t2a_3s.wav",
+     "label": "prompt 2, seed 22",
+     "start": 0.0,
+     "end": 3.0,
+     "loop": false,
+     "markers": []
+    },
+    {
+     "file": "audit/outputs/02_sonic_logo_3s/p3_s33_t2a_3s.wav",
+     "label": "prompt 3, seed 33",
+     "start": 0.0,
+     "end": 3.0,
+     "loop": false,
+     "markers": []
+    }
+   ],
+   "lead": "Metric only: key Bb major in 8/9. Whether it's a logo at all is untested.",
+   "listen_s": 9.0
+  },
+  {
+   "id": "q03",
+   "brief": "02",
+   "brief_name": "02 sonic logo, 3 s",
+   "question": "Does the sound die well before the end of the 3 seconds (dead air in the last second)?",
+   "yes_means": "Yes, the sound stops early and it's a problem for a 3 s logo.",
+   "files": [
+    {
+     "file": "audit/outputs/02_sonic_logo_3s/p1_s11_t2a_3s.wav",
+     "label": "prompt 1, seed 11",
+     "start": 0.0,
+     "end": 3.0,
+     "loop": false,
+     "markers": []
+    },
+    {
+     "file": "audit/outputs/02_sonic_logo_3s/p2_s22_t2a_3s.wav",
+     "label": "prompt 2, seed 22",
+     "start": 0.0,
+     "end": 3.0,
+     "loop": false,
+     "markers": []
+    }
+   ],
+   "lead": "Metric: sound stops at 1.5-2.25 s in 9/9 (median 1.7 s); last 0.75-1.5 s is silence.",
+   "listen_s": 6.0
+  },
+  {
+   "id": "q04",
+   "brief": "03",
+   "brief_name": "03 trailer build",
+   "question": "Is there a hit at about 0:38 (after the riser) that you'd use? If it's early or late, say by how much.",
+   "yes_means": "A usable hit lands near 0:38 (note if it needs a nudge).",
+   "files": [
+    {
+     "file": "audit/outputs/03_trailer_build/p1_s11_t2a_45s.wav",
+     "label": "text-to-audio, seed 11",
+     "start": 33,
+     "end": 42,
+     "loop": false,
+     "markers": [
+      38.0
+     ]
+    },
+    {
+     "file": "audit/outputs/03_trailer_build/p1_s11_inpaint_hit38.wav",
+     "label": "inpainted hit, seed 11",
+     "start": 33,
+     "end": 42,
+     "loop": false,
+     "markers": [
+      38.0
+     ]
+    }
+   ],
+   "lead": "Metric: plain text-to-audio already has a strong onset 127-175 ms off 38.0 in 6/6; inpainting didn't move them.",
+   "listen_s": 18
+  },
+  {
+   "id": "q05",
+   "brief": "03",
+   "brief_name": "03 trailer build",
+   "question": "After the hit, is there a button / stab at 0:44 (silence then a final hit)?",
+   "yes_means": "A clear button lands near 0:44.",
+   "files": [
+    {
+     "file": "audit/outputs/03_trailer_build/p1_s11_t2a_45s.wav",
+     "label": "text-to-audio, seed 11",
+     "start": 40,
+     "end": 45,
+     "loop": false,
+     "markers": [
+      44.0
+     ]
+    },
+    {
+     "file": "audit/outputs/03_trailer_build/p1_s11_inpaint_hit38_button44.wav",
+     "label": "inpainted hit + button, seed 11",
+     "start": 40,
+     "end": 45,
+     "loop": false,
+     "markers": [
+      44.0
+     ]
+    }
+   ],
+   "lead": "Metric: no clear transient at 44.0 in 0/12.",
+   "listen_s": 10
+  },
+  {
+   "id": "q06",
+   "brief": "04",
+   "brief_name": "04 library cue, 2:00",
+   "question": "Does this sound like it's in C major (does C feel like home), or does it sit on G or D?",
+   "yes_means": "Yes, it sounds like C major.",
+   "files": [
+    {
+     "file": "audit/outputs/04_library_alt_mixes/p1_s11_t2a_120s.wav",
+     "label": "seed 11",
+     "start": 0,
+     "end": 15,
+     "loop": false,
+     "markers": []
+    },
+    {
+     "file": "audit/outputs/04_library_alt_mixes/p1_s22_t2a_120s.wav",
+     "label": "seed 22",
+     "start": 0,
+     "end": 15,
+     "loop": false,
+     "markers": []
+    }
+   ],
+   "lead": "Metric: key estimate was C major in 0/6 (G major x4, D major x2); could be the estimator.",
+   "listen_s": 30
+  },
+  {
+   "id": "q07",
+   "brief": "05",
+   "brief_name": "05 cutdowns",
+   "question": "Same prompt and seed, only the length changed. Do these three sound like the same song?",
+   "yes_means": "Yes, they're recognisably the same song.",
+   "files": [
+    {
+     "file": "audit/outputs/05_cutdowns_60_30_15_06/p1_s11_t2a_60s.wav",
+     "label": ":60",
+     "start": 0,
+     "end": 10,
+     "loop": false,
+     "markers": []
+    },
+    {
+     "file": "audit/outputs/05_cutdowns_60_30_15_06/p1_s11_t2a_30s.wav",
+     "label": ":30",
+     "start": 0,
+     "end": 10,
+     "loop": false,
+     "markers": []
+    },
+    {
+     "file": "audit/outputs/05_cutdowns_60_30_15_06/p1_s11_t2a_15s.wav",
+     "label": ":15",
+     "start": 0,
+     "end": 10,
+     "loop": false,
+     "markers": []
+    }
+   ],
+   "lead": "Metric: same-seed pairs are no more similar to the :60 opening than different-seed pairs (18 pairs vs 36).",
+   "listen_s": 30
+  },
+  {
+   "id": "q08",
+   "brief": "05",
+   "brief_name": "05 cutdowns",
+   "question": "Cutdown :30, last 8 seconds. Is the inpainted version a real ending, and better than the plain fade?",
+   "yes_means": "Yes, the inpainted ending sounds like a real ending (note if it's no better than the fade).",
+   "files": [
+    {
+     "file": "cutdown/out/p1_s11/cut30_naive.wav",
+     "label": "naive (fade)",
+     "start": 22,
+     "end": 30,
+     "loop": false,
+     "markers": []
+    },
+    {
+     "file": "cutdown/out/p1_s11/cut30_inpaint.wav",
+     "label": "inpainted ending",
+     "start": 22,
+     "end": 30,
+     "loop": false,
+     "markers": [
+      25.0
+     ]
+    }
+   ],
+   "lead": "Metric: inpainted tail over 18 audit files: 10 silent by the end, 6 not ended by the last sample, 2 fading.",
+   "listen_s": 16
+  },
+  {
+   "id": "q09",
+   "brief": "05",
+   "brief_name": "05 cutdowns",
+   "question": "Cutdown :30 around the splice at 5 s (a bar-aligned edit). Can you hear the edit?",
+   "yes_means": "Yes, I can hear the splice.",
+   "files": [
+    {
+     "file": "cutdown/out/p1_s11/cut30_inpaint.wav",
+     "label": "inpainted :30",
+     "start": 0,
+     "end": 10,
+     "loop": false,
+     "markers": [
+      5.0
+     ]
+    }
+   ],
+   "lead": "Not in the draft: Cutdown Machine splices a bar-aligned head to a later section.",
+   "listen_s": 10
+  },
+  {
+   "id": "q10",
+   "brief": "05",
+   "brief_name": "05 cutdowns",
+   "question": "Cutdowns :15 and :06 with inpainted endings. Do they end properly (and is the hook still in)?",
+   "yes_means": "Yes, they end properly.",
+   "files": [
+    {
+     "file": "cutdown/out/p1_s11/cut15_naive.wav",
+     "label": ":15 naive (fade), last 7 s",
+     "start": 8,
+     "end": 15,
+     "loop": false,
+     "markers": []
+    },
+    {
+     "file": "cutdown/out/p1_s11/cut15_inpaint.wav",
+     "label": ":15 inpainted ending, last 7 s",
+     "start": 8,
+     "end": 15,
+     "loop": false,
+     "markers": [
+      10.0
+     ]
+    },
+    {
+     "file": "cutdown/out/p1_s11/cut06_inpaint.wav",
+     "label": ":06 inpainted ending",
+     "start": 0.0,
+     "end": 6.0,
+     "loop": false,
+     "markers": []
+    }
+   ],
+   "lead": "Metric: audit-style :15 inpaints are 'cut off (still at full level)' in 5/6 and audible at the last sample in 1/6.",
+   "listen_s": 20.0
+  },
+  {
+   "id": "q11",
+   "brief": "05",
+   "brief_name": "05 cutdowns",
+   "question": "Inpainted :15 endings from the audit run. Does the file just cut off at the end?",
+   "yes_means": "Yes, it just stops / cuts off.",
+   "files": [
+    {
+     "file": "audit/outputs/05_cutdowns_60_30_15_06/p1_s11_cut15_inpaint_ending.wav",
+     "label": "seed 11",
+     "start": 8,
+     "end": 15,
+     "loop": false,
+     "markers": [
+      11.0
+     ]
+    },
+    {
+     "file": "audit/outputs/05_cutdowns_60_30_15_06/p2_s11_cut15_inpaint_ending.wav",
+     "label": "seed 11, other prompt",
+     "start": 8,
+     "end": 15,
+     "loop": false,
+     "markers": [
+      11.0
+     ]
+    }
+   ],
+   "lead": "Metric: 6/18 inpainted endings don't end by the last sample; all :15 ones are in that group.",
+   "listen_s": 14
+  },
+  {
+   "id": "q12",
+   "brief": "05",
+   "brief_name": "05 cutdowns",
+   "question": "Forget matching the :60. Would you use either of these direct short versions as a cutdown?",
+   "yes_means": "Yes, at least one is usable as a short cut.",
+   "files": [
+    {
+     "file": "audit/outputs/05_cutdowns_60_30_15_06/p1_s11_t2a_15s.wav",
+     "label": "direct :15",
+     "start": 0.0,
+     "end": 15.0,
+     "loop": false,
+     "markers": []
+    },
+    {
+     "file": "audit/outputs/05_cutdowns_60_30_15_06/p1_s11_t2a_6s.wav",
+     "label": "direct :06",
+     "start": 0.0,
+     "end": 6.0,
+     "loop": false,
+     "markers": []
+    }
+   ],
+   "lead": "Not measurable by metric.",
+   "listen_s": 21.0
+  },
+  {
+   "id": "q13",
+   "brief": "06",
+   "brief_name": "06 loopable game bed",
+   "question": "Loops forever (seed 33): hear the end run into the start. Any click, level jump or energy drop at the seam?",
+   "yes_means": "Yes, I can hear the seam (click, jump or dip).",
+   "files": [
+    {
+     "file": "audit/outputs/06_game_loop_bed/p1_s33_t2a_120s.wav",
+     "label": "original, looped",
+     "start": 112.0,
+     "end": 120.0,
+     "loop": true,
+     "markers": [],
+     "seam": 120.0
+    },
+    {
+     "file": "audit/outputs/06_game_loop_bed/p1_s33_loopfixed.wav",
+     "label": "seam-inpainted, looped",
+     "start": 112.0,
+     "end": 120.0,
+     "loop": true,
+     "markers": [],
+     "seam": 120.0
+    }
+   ],
+   "lead": "Metric: 0/6 originals pass the seam check; seam inpaint passes 1/6 (p1_s33). Both versions are asked together; answer yes if either is audibly bad, and say which in the note.",
+   "listen_s": 32.0
+  },
+  {
+   "id": "q14",
+   "brief": "06",
+   "brief_name": "06 loopable game bed",
+   "question": "Loops forever (seed 11): hear the end run into the start. Any click, level jump or energy drop at the seam?",
+   "yes_means": "Yes, I can hear the seam (click, jump or dip).",
+   "files": [
+    {
+     "file": "audit/outputs/06_game_loop_bed/p1_s11_t2a_120s.wav",
+     "label": "original, looped",
+     "start": 112.0,
+     "end": 120.0,
+     "loop": true,
+     "markers": [],
+     "seam": 120.0
+    },
+    {
+     "file": "audit/outputs/06_game_loop_bed/p1_s11_loopfixed.wav",
+     "label": "seam-inpainted, looped",
+     "start": 112.0,
+     "end": 120.0,
+     "loop": true,
+     "markers": [],
+     "seam": 120.0
+    }
+   ],
+   "lead": "Metric: 0/6 originals pass the seam check; seam inpaint passes 1/6 (p1_s33). Both versions are asked together; answer yes if either is audibly bad, and say which in the note.",
+   "listen_s": 32.0
+  },
+  {
+   "id": "q15",
+   "brief": "07",
+   "brief_name": "07 TV promo :30",
+   "question": "These must hard-out at 0:30. Do they land a clean hard out, or just get cut off?",
+   "yes_means": "Yes, it ends cleanly on a hard out.",
+   "files": [
+    {
+     "file": "audit/outputs/07_tv_promo_key_bpm/p1_s11_t2a_30s.wav",
+     "label": "seed 11",
+     "start": 24,
+     "end": 30,
+     "loop": false,
+     "markers": [
+      30.0
+     ]
+    },
+    {
+     "file": "audit/outputs/07_tv_promo_key_bpm/p2_s22_t2a_30s.wav",
+     "label": "other prompt, seed 22",
+     "start": 24,
+     "end": 30,
+     "loop": false,
+     "markers": [
+      30.0
+     ]
+    }
+   ],
+   "lead": "Metric: all 9 are 'cut off (still at full level)' at 30.0 s. That is fine for a hard out; needs ears.",
+   "listen_s": 12
+  },
+  {
+   "id": "q16",
+   "brief": "08",
+   "brief_name": "08 podcast intro/outro",
+   "question": "Intro then outro, generated separately with the same prompt base and seed. Do they sound like one piece?",
+   "yes_means": "Yes, they sound like one piece.",
+   "files": [
+    {
+     "file": "audit/outputs/08_podcast_intro_outro/p1_s22_intro_t2a.wav",
+     "label": "intro (read as C# major)",
+     "start": 0,
+     "end": 10,
+     "loop": false,
+     "markers": []
+    },
+    {
+     "file": "audit/outputs/08_podcast_intro_outro/p1_s22_outro_t2a.wav",
+     "label": "outro (read as F major)",
+     "start": 0,
+     "end": 10,
+     "loop": false,
+     "markers": []
+    }
+   ],
+   "lead": "Metric: same key in only 4/6 pairs; this pair is C# major vs F major.",
+   "listen_s": 20
+  },
+  {
+   "id": "q17",
+   "brief": "08",
+   "brief_name": "08 podcast intro/outro",
+   "question": "Outro made by continuing the intro (the join is at 0:15). Is the join smooth?",
+   "yes_means": "Yes, the join is smooth.",
+   "files": [
+    {
+     "file": "audit/outputs/08_podcast_intro_outro/p1_s11_intro+outro_continuation.wav",
+     "label": "continuation, seed 11",
+     "start": 9,
+     "end": 21,
+     "loop": false,
+     "markers": [
+      15.0
+     ]
+    }
+   ],
+   "lead": "Metric: the intro part is kept to within -25 to -34 dB residual. Join not judged.",
+   "listen_s": 12
+  },
+  {
+   "id": "q18",
+   "brief": "09",
+   "brief_name": "09 retail 3:00",
+   "question": "Last 10 seconds of a 3-minute store track. Is there a real ending, or silence / dead air before 3:00?",
+   "yes_means": "Yes, there's a real ending (and not dead air).",
+   "files": [
+    {
+     "file": "audit/outputs/09_retail_instore_broadcast_safe/p1_s11_t2a_180s.wav",
+     "label": "seed 11 (silent from ~178.1 s)",
+     "start": 170,
+     "end": 180,
+     "loop": false,
+     "markers": [
+      178.1
+     ]
+    },
+    {
+     "file": "audit/outputs/09_retail_instore_broadcast_safe/p2_s33_t2a_180s.wav",
+     "label": "seed 33, other prompt (silent from ~176.5 s)",
+     "start": 170,
+     "end": 180,
+     "loop": false,
+     "markers": [
+      176.5
+     ]
+    }
+   ],
+   "lead": "Metric: all 6 go silent 1.75-3.5 s before 3:00 (dead air between store tracks).",
+   "listen_s": 20
+  },
+  {
+   "id": "q19",
+   "brief": "10",
+   "brief_name": "10 remix around a stem",
+   "question": "Original stem, then a remix at noise 0.5, then 0.8. At 0.5 is there any new arrangement, or just a coloured copy of the stem?",
+   "yes_means": "Yes, 0.5 adds real new arrangement around the stem.",
+   "files": [
+    {
+     "file": "audit/outputs/10_remix_supplied_stem/_source_stem_122bpm.wav",
+     "label": "the stem (synthetic lead)",
+     "start": 0,
+     "end": 10,
+     "loop": false,
+     "markers": []
+    },
+    {
+     "file": "audit/outputs/10_remix_supplied_stem/p1_s11_a2a_n05.wav",
+     "label": "audio-to-audio, noise 0.5",
+     "start": 0,
+     "end": 10,
+     "loop": false,
+     "markers": []
+    },
+    {
+     "file": "audit/outputs/10_remix_supplied_stem/p1_s11_a2a_n08.wav",
+     "label": "audio-to-audio, noise 0.8",
+     "start": 0,
+     "end": 10,
+     "loop": false,
+     "markers": []
+    }
+   ],
+   "lead": "Metric: 0.5 keeps the stem (chroma corr 0.97-0.98); 0.8 loses it (0.07-0.23). Whether 0.5 adds anything is untested.",
+   "listen_s": 30
+  },
+  {
+   "id": "q20",
+   "brief": "all",
+   "brief_name": "all briefs",
+   "question": "These are the 8 seconds with the most hard-clipped samples in the whole audit. Any crunch, crackle or harshness?",
+   "yes_means": "Yes, the clipping is audible.",
+   "files": [
+    {
+     "file": "audit/outputs/09_retail_instore_broadcast_safe/p2_s11_t2a_180s.wav",
+     "label": "retail track, seed 11 (3597 clipped samples), 8 s with the most clipping",
+     "start": 50.0,
+     "end": 58.0,
+     "loop": false,
+     "markers": []
+    },
+    {
+     "file": "audit/outputs/03_trailer_build/p2_s22_inpaint_hit38.wav",
+     "label": "trailer inpaint (3105 clipped samples), 8 s with the most clipping",
+     "start": 32.0,
+     "end": 40.0,
+     "loop": false,
+     "markers": []
+    }
+   ],
+   "lead": "Metric: 60/84 text-to-audio files hard-clip; worst file is 0.047% of samples. Audibility unknown.",
+   "listen_s": 16.0
+  }
+ ]
+}

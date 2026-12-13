@@ -1,0 +1,43 @@
+Blind A/B: base vs LoRA step1000   (24 trials on test seeds; sides shuffled per trial)
+p = two-sided exact sign test on non-ties (ties = 'can't tell', left out). Chance = 50/50.
+
+In-distribution (close to the training captions): 12 trials
+  More like a real bassoon   LoRA 11  base  0  can't tell  1   p = 0.001
+  Fits the prompt better     LoRA  9  base  0  can't tell  3   p = 0.004
+  Sounds copied              LoRA  0  base  0  neither 12
+
+Held-out (things NOT in the training data): 12 trials
+  More like a real bassoon   LoRA  9  base  1  can't tell  2   p = 0.021
+  Fits the prompt better     LoRA  9  base  1  can't tell  2   p = 0.021
+  Sounds copied              LoRA  0  base  0  neither 12
+
+All test trials: 24 trials
+  More like a real bassoon   LoRA 20  base  1  can't tell  3   p = 0.000
+  Fits the prompt better     LoRA 18  base  1  can't tell  5   p = 0.000
+  Sounds copied              LoRA  0  base  0  neither 24
+
+Per trial (unblinded):
+  h1 s11  held_out         real: lora  prompt: lora  copied: neither 
+  h1 s22  held_out         real: lora  prompt: lora  copied: neither 2 become a piano lol.
+  h1 s33  held_out         real: lora  prompt: lora  copied: neither 
+  h2 s11  held_out         real: lora  prompt: lora  copied: neither 1. Has some artifact sounds of maybe an ensemble slightly behind some notes
+  h2 s22  held_out         real: lora  prompt: lora  copied: neither some notesp lay at same time
+  h2 s33  held_out         real: lora  prompt: lora  copied: neither 
+  h3 s11  held_out         real: base  prompt: base  copied: neither the bakcground sfoft strings are so quiet barely noticeable
+  h3 s22  held_out         real: tie   prompt: tie   copied: neither barely audible strings....both sound basically solo
+  h3 s33  held_out         real: lora  prompt: lora  copied: neither overlapping notes sometimes
+  h4 s11  held_out         real: lora  prompt: lora  copied: neither 
+  h4 s22  held_out         real: tie   prompt: tie   copied: neither 
+  h4 s33  held_out         real: lora  prompt: lora  copied: neither 
+  i1 s11  in_distribution  real: lora  prompt: lora  copied: neither 
+  i1 s22  in_distribution  real: lora  prompt: lora  copied: neither 
+  i1 s33  in_distribution  real: lora  prompt: lora  copied: neither 
+  i2 s11  in_distribution  real: lora  prompt: tie   copied: neither both arent great
+  i2 s22  in_distribution  real: lora  prompt: lora  copied: neither 
+  i2 s33  in_distribution  real: lora  prompt: lora  copied: neither multiple notes in 1 
+  i3 s11  in_distribution  real: tie   prompt: tie   copied: neither both bad
+  i3 s22  in_distribution  real: lora  prompt: lora  copied: neither multiple notes played at once
+  i3 s33  in_distribution  real: lora  prompt: lora  copied: neither 
+  i4 s11  in_distribution  real: lora  prompt: tie   copied: neither its not high register
+  i4 s22  in_distribution  real: lora  prompt: lora  copied: neither 
+  i4 s33  in_distribution  real: lora  prompt: lora  copied: neither 

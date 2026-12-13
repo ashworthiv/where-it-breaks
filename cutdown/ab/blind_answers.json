@@ -1,0 +1,52 @@
+{
+ "0": {
+  "end": "two",
+  "ship": "neither",
+  "note": "the 1st one just fades out, the second one is very abrupt"
+ },
+ "1": {
+  "end": "same",
+  "ship": "both",
+  "note": ""
+ },
+ "2": {
+  "end": "same",
+  "ship": "both",
+  "note": ""
+ },
+ "3": {
+  "end": "one",
+  "ship": "neither",
+  "note": "1 is like a hit on an awkward beat of the measure to end it. 2 is just a fade"
+ },
+ "4": {
+  "end": "two",
+  "ship": "two",
+  "note": ""
+ },
+ "5": {
+  "end": "one",
+  "ship": "one",
+  "note": ""
+ },
+ "6": {
+  "end": "two",
+  "ship": "two",
+  "note": ""
+ },
+ "7": {
+  "end": "same",
+  "ship": "both",
+  "note": ""
+ },
+ "8": {
+  "end": "same",
+  "ship": "both",
+  "note": ""
+ },
+ "9": {
+  "end": "two",
+  "ship": "two",
+  "note": ""
+ }
+}

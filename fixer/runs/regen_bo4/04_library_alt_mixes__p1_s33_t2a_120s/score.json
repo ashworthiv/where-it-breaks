@@ -1,0 +1,83 @@
+{
+ "source": "audit/outputs/04_library_alt_mixes/p1_s33_t2a_120s.wav",
+ "regions": [
+  {
+   "index": 0,
+   "types": [
+    "hf_collapse"
+   ],
+   "start_s": 40.6814,
+   "end_s": 40.96,
+   "before": {
+    "hf_ratio_dev_db": -17.46,
+    "still_flagged": [
+     "hf_collapse"
+    ]
+   },
+   "after": {
+    "hf_ratio_dev_db": -15.13,
+    "still_flagged": [
+     "smear"
+    ]
+   },
+   "seam_in": 4.0,
+   "seam_out": 4.8,
+   "seam_in_orig": 3.8,
+   "seam_out_orig": 4.0
+  },
+  {
+   "index": 1,
+   "types": [
+    "hf_collapse",
+    "smear"
+   ],
+   "start_s": 83.7776,
+   "end_s": 84.242,
+   "before": {
+    "hf_ratio_dev_db": -24.16,
+    "still_flagged": [
+     "hf_collapse",
+     "smear"
+    ]
+   },
+   "after": {
+    "hf_ratio_dev_db": -25.75,
+    "still_flagged": [
+     "hf_collapse",
+     "smear"
+    ]
+   },
+   "seam_in": 3.5,
+   "seam_out": 4.4,
+   "seam_in_orig": 2.2,
+   "seam_out_orig": 3.1
+  },
+  {
+   "index": 2,
+   "types": [
+    "hf_collapse"
+   ],
+   "start_s": 84.242,
+   "end_s": 84.5206,
+   "before": {
+    "hf_ratio_dev_db": -23.12,
+    "still_flagged": [
+     "hf_collapse"
+    ]
+   },
+   "after": {
+    "hf_ratio_dev_db": -22.39,
+    "still_flagged": [
+     "hf_collapse"
+    ]
+   },
+   "seam_in": 4.4,
+   "seam_out": 5.9,
+   "seam_in_orig": 3.1,
+   "seam_out_orig": 5.8
+  }
+ ],
+ "untouched_residual_dbfs": -240.0,
+ "regions_total_before": 87,
+ "regions_total_after": 87
+}

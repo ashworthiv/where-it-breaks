@@ -1,0 +1,27 @@
+{
+  "brief": "01_car_spot_30",
+  "mode": "t2a",
+  "prompt": "Upbeat cinematic indie rock for a car commercial, 120 BPM, A major, energetic drums, bright guitars, one big ending hit then ring out",
+  "model": "stable-audio-3 medium (MLX runtime, post-trained ARC weights, stabilityai/stable-audio-3-optimized)",
+  "seed": 11,
+  "steps": 8,
+  "cfg": 1.0,
+  "duration": 30,
+  "init_audio": "",
+  "init_noise_level": null,
+  "inpaint_range": null,
+  "spec": {
+    "bpm": 120,
+    "key": "A major",
+    "hits": [
+      28.0
+    ]
+  },
+  "note": "",
+  "gen_wall_s_reported": 5.4,
+  "peak_ram_reported": "3.89 GB",
+  "process_wall_s": 5.88,
+  "decoder_raw_peak": 1.099,
+  "decoder_raw_rms": 0.146,
+  "date": "2026-12-09 21:35"
+}

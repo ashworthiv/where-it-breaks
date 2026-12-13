@@ -1,0 +1,19 @@
+{
+ "method": "noise",
+ "offset_db": -6.0,
+ "regions": [
+  {
+   "start_s": 82.0129,
+   "end_s": 97.9882,
+   "target": -4.5,
+   "gap_before": 0.92,
+   "gap_after": 0.98,
+   "added_rms_db": -53.3
+  }
+ ],
+ "outside_region_max_abs_diff": 0.0,
+ "snip_s": [
+  81.013,
+  98.988
+ ]
+}

@@ -1,0 +1,92 @@
+{
+  "file": "audit/outputs/03_trailer_build/p2_s33_inpaint_hit38_button44.wav",
+  "sr": 44100,
+  "channels": 2,
+  "duration_s": 45.0,
+  "duration_requested_s": 45,
+  "duration_error_s": 0.0,
+  "duration_ok": true,
+  "lufs_integrated": -11.87,
+  "true_peak_dbtp": 0.99,
+  "sample_peak_dbfs": -0.0,
+  "clipped_samples": 1460,
+  "clipped_pct": 0.0368,
+  "lra_approx_lu": 9.58,
+  "bpm_est": 132.5,
+  "beat_interval_cv": 0.059,
+  "bpm_requested": 100,
+  "bpm_relation": "mismatch",
+  "key_est": "D minor",
+  "key_corr": 0.673,
+  "key_margin": 0.023,
+  "key_runner_up": "D major",
+  "key_requested": null,
+  "key_relation": "n/a",
+  "tail_last500ms_db": -99.4,
+  "tail_rel_to_body_db": -89.5,
+  "tail_final50ms_db": -120.0,
+  "tail_slope_db_per_s_last3s": -26.45,
+  "tail_verdict": "ends (silent by end)",
+  "hits": [
+    {
+      "target_s": 38.0,
+      "nearest_strong_onset_s": 37.825,
+      "offset_ms": -175.0,
+      "strength_vs_median": 9.1,
+      "clear_hit_metric": true
+    },
+    {
+      "target_s": 44.0,
+      "nearest_strong_onset_s": 43.851,
+      "offset_ms": -149.0,
+      "strength_vs_median": 0.13,
+      "clear_hit_metric": false
+    }
+  ],
+  "lead_silence_ms": 76.8,
+  "last_sound_s": 42.95,
+  "trailing_silence_s": 2.05,
+  "thresholds": {
+    "bpm_tolerance_pct": 3.0,
+    "duration_tolerance_s": 0.05,
+    "tail_window_s": 0.5,
+    "tail_silent_db": -50.0,
+    "tail_cutoff_rel_db": -6.0,
+    "tail_final_50ms_db": -35.0,
+    "loop_level_jump_db": 3.0,
+    "loop_spectral_sim_min": 0.9,
+    "hit_window_s": 0.25,
+    "hit_strength_ratio": 3.0,
+    "true_peak_broadcast_dbtp": -2.0
+  },
+  "meta": {
+    "brief": "03_trailer_build",
+    "mode": "inpaint",
+    "prompt": "single short orchestral stab, button ending",
+    "model": "stable-audio-3 medium (MLX runtime, post-trained ARC weights, stabilityai/stable-audio-3-optimized)",
+    "seed": 33,
+    "steps": 8,
+    "cfg": 1.0,
+    "duration": 45,
+    "init_audio": "audit/outputs/03_trailer_build/p2_s33_inpaint_hit38.wav",
+    "init_noise_level": null,
+    "inpaint_range": [
+      43.9,
+      45.0
+    ],
+    "spec": {
+      "bpm": 100,
+      "hits": [
+        38.0,
+        44.0
+      ]
+    },
+    "note": "Pass 2: inpaint 43.9-45 s asking for a button at 44.0 s.",
+    "gen_wall_s_reported": 8.96,
+    "peak_ram_reported": "3.98 GB",
+    "process_wall_s": 9.39,
+    "decoder_raw_peak": 1.538,
+    "decoder_raw_rms": 0.225,
+    "date": "2026-12-09 21:54"
+  }
+}

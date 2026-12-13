@@ -1,0 +1,93 @@
+{
+ "source": "audit/outputs/03_trailer_build/p2_s11_t2a_45s.wav",
+ "prompt": "Epic movie trailer teaser, dark tension, pulsing synths, 100 BPM, rising riser, huge impact hit, short button ending",
+ "source_seed": 11,
+ "duration": 45.0,
+ "model": "SA3 medium, MLX, float out",
+ "crossfade_ms": 20.0,
+ "regions": [
+  {
+   "index": 0,
+   "types": [
+    "hf_collapse"
+   ],
+   "frames": [
+    36,
+    39
+   ],
+   "start_s": 3.3437,
+   "end_s": 3.6223,
+   "seed": 1012,
+   "level_match_gain": 0.9938,
+   "render_peak": 1.6308,
+   "cmd": "fixer/sa3_float.py --dit medium --decoder same-l --prompt Epic movie trailer teaser, dark tension, pulsing synths, 100 BPM, rising riser, huge impact hit, short button ending --init-audio audit/outputs/03_trailer_build/p2_s11_t2a_45s.wav --inpaint-range 3.343673,3.622313 --seconds 45 --seed 1012 --out fixer/runs/regen_bo4/03_trailer_build__p2_s11_t2a_45s/regions/r0_cand1.wav",
+   "candidates": 4,
+   "hf_gap_to_context_db": {
+    "before": 8.88,
+    "chosen": 7.1,
+    "all": [
+     7.1,
+     7.73,
+     8.21,
+     8.83
+    ]
+   }
+  },
+  {
+   "index": 1,
+   "types": [
+    "hf_collapse"
+   ],
+   "frames": [
+    62,
+    65
+   ],
+   "start_s": 5.7585,
+   "end_s": 6.0372,
+   "seed": 1111,
+   "level_match_gain": 0.9956,
+   "render_peak": 1.6308,
+   "cmd": "fixer/sa3_float.py --dit medium --decoder same-l --prompt Epic movie trailer teaser, dark tension, pulsing synths, 100 BPM, rising riser, huge impact hit, short button ending --init-audio audit/outputs/03_trailer_build/p2_s11_t2a_45s.wav --inpaint-range 5.758549,6.037188 --seconds 45 --seed 1111 --out fixer/runs/regen_bo4/03_trailer_build__p2_s11_t2a_45s/regions/r1_cand0.wav",
+   "candidates": 4,
+   "hf_gap_to_context_db": {
+    "before": 23.32,
+    "chosen": 23.06,
+    "all": [
+     23.06,
+     23.53,
+     23.72,
+     23.8
+    ]
+   }
+  },
+  {
+   "index": 2,
+   "types": [
+    "hf_collapse"
+   ],
+   "frames": [
+    346,
+    349
+   ],
+   "start_s": 32.1364,
+   "end_s": 32.4151,
+   "seed": 1211,
+   "level_match_gain": 0.9921,
+   "render_peak": 1.6308,
+   "cmd": "fixer/sa3_float.py --dit medium --decoder same-l --prompt Epic movie trailer teaser, dark tension, pulsing synths, 100 BPM, rising riser, huge impact hit, short button ending --init-audio audit/outputs/03_trailer_build/p2_s11_t2a_45s.wav --inpaint-range 32.136417,32.415057 --seconds 45 --seed 1211 --out fixer/runs/regen_bo4/03_trailer_build__p2_s11_t2a_45s/regions/r2_cand0.wav",
+   "candidates": 4,
+   "hf_gap_to_context_db": {
+    "before": 16.79,
+    "chosen": 7.42,
+    "all": [
+     7.42,
+     8.98,
+     11.5,
+     16.0
+    ]
+   }
+  }
+ ],
+ "listen_gain_db": -2.16,
+ "fixed_peak": 1.1424
+}

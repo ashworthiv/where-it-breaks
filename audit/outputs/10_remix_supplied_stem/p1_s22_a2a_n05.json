@@ -1,0 +1,24 @@
+{
+  "brief": "10_remix_supplied_stem",
+  "mode": "audio-to-audio",
+  "prompt": "Deep house, 122 BPM, E minor, four-on-the-floor kick, warm sub bass, chords",
+  "model": "stable-audio-3 medium (MLX runtime, post-trained ARC weights, stabilityai/stable-audio-3-optimized)",
+  "seed": 22,
+  "steps": 8,
+  "cfg": 1.0,
+  "duration": 31.48,
+  "init_audio": "audit/outputs/10_remix_supplied_stem/_source_stem_122bpm.wav",
+  "init_noise_level": 0.5,
+  "inpaint_range": null,
+  "spec": {
+    "bpm": 122,
+    "key": "E minor"
+  },
+  "note": "Synthetic E-minor lead stem (numpy, 100->122 BPM) as init audio.",
+  "gen_wall_s_reported": 7.22,
+  "peak_ram_reported": "3.89 GB",
+  "process_wall_s": 7.67,
+  "decoder_raw_peak": 0.942,
+  "decoder_raw_rms": 0.219,
+  "date": "2026-12-09 21:59"
+}

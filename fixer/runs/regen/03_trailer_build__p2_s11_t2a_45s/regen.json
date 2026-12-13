@@ -1,0 +1,60 @@
+{
+ "source": "audit/outputs/03_trailer_build/p2_s11_t2a_45s.wav",
+ "prompt": "Epic movie trailer teaser, dark tension, pulsing synths, 100 BPM, rising riser, huge impact hit, short button ending",
+ "source_seed": 11,
+ "duration": 45.0,
+ "model": "SA3 medium, MLX, float out",
+ "crossfade_ms": 20.0,
+ "regions": [
+  {
+   "index": 0,
+   "types": [
+    "hiss_burst"
+   ],
+   "frames": [
+    108,
+    114
+   ],
+   "start_s": 10.031,
+   "end_s": 10.5883,
+   "seed": 1011,
+   "level_match_gain": 0.9955,
+   "render_peak": 1.6308,
+   "cmd": "fixer/sa3_float.py --dit medium --decoder same-l --prompt Epic movie trailer teaser, dark tension, pulsing synths, 100 BPM, rising riser, huge impact hit, short button ending --init-audio audit/outputs/03_trailer_build/p2_s11_t2a_45s.wav --inpaint-range 10.031020,10.588299 --seconds 45 --seed 1011 --out fixer/runs/regen/03_trailer_build__p2_s11_t2a_45s/regions/r0_render.wav"
+  },
+  {
+   "index": 1,
+   "types": [
+    "hiss_burst"
+   ],
+   "frames": [
+    279,
+    284
+   ],
+   "start_s": 25.9135,
+   "end_s": 26.3779,
+   "seed": 1012,
+   "level_match_gain": 0.9909,
+   "render_peak": 1.6308,
+   "cmd": "fixer/sa3_float.py --dit medium --decoder same-l --prompt Epic movie trailer teaser, dark tension, pulsing synths, 100 BPM, rising riser, huge impact hit, short button ending --init-audio audit/outputs/03_trailer_build/p2_s11_t2a_45s.wav --inpaint-range 25.913469,26.377868 --seconds 45 --seed 1012 --out fixer/runs/regen/03_trailer_build__p2_s11_t2a_45s/regions/r1_render.wav"
+  },
+  {
+   "index": 2,
+   "types": [
+    "hf_collapse"
+   ],
+   "frames": [
+    346,
+    349
+   ],
+   "start_s": 32.1364,
+   "end_s": 32.4151,
+   "seed": 1013,
+   "level_match_gain": 0.9904,
+   "render_peak": 1.6308,
+   "cmd": "fixer/sa3_float.py --dit medium --decoder same-l --prompt Epic movie trailer teaser, dark tension, pulsing synths, 100 BPM, rising riser, huge impact hit, short button ending --init-audio audit/outputs/03_trailer_build/p2_s11_t2a_45s.wav --inpaint-range 32.136417,32.415057 --seconds 45 --seed 1013 --out fixer/runs/regen/03_trailer_build__p2_s11_t2a_45s/regions/r2_render.wav"
+  }
+ ],
+ "listen_gain_db": -2.16,
+ "fixed_peak": 1.1429
+}

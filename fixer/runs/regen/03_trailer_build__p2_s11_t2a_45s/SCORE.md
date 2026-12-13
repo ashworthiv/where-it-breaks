@@ -1,0 +1,21 @@
+# Score: 03_trailer_build/p2_s11_t2a_45s.wav
+
+Prompt: "Epic movie trailer teaser, dark tension, pulsing synths, 100 BPM, rising riser, huge impact hit, short button ending" · source seed 11 · SA3 medium, MLX, float out
+
+Audio outside the regenerated regions: residual vs original = -240.0 dBFS (−∞ would be bit-identical; the splice leaves it untouched apart from float conversion).
+Flagged regions in the whole file: 9 before → 6 after (the detector re-runs on everything).
+
+| # | time | flagged as | HF dev before → after (dB) | still flagged after | seam jump in/out (orig) |
+|---|---|---|---|---|---|
+| 0 | 10.03–10.59s | hiss_burst | 5.84 → 14.33 | hiss_burst | 3.3/4.9 (2.9/3.6) |
+| 1 | 25.91–26.38s | hiss_burst | 3.28 → 3.7 | none | 3.7/6.7 (3.0/3.5) |
+| 2 | 32.14–32.42s | hf_collapse | -12.06 → -2.67 | none | 4.9/8.2 (6.0/10.1) |
+
+Seam jump = largest sample-to-sample step near the boundary ÷ the local median step; compare with the original's value at the same point. Much higher than the original = possible click.
+
+## Listen (the only real test)
+- Whole file A/B at equal gain: `p2_s11_t2a_45s_orig_listen.wav` vs `p2_s11_t2a_45s_fixed_listen.wav`
+- Per region: `regions/rN_before.wav` vs `regions/rN_after.wav` (0.75 s of context each side)
+- Questions for the ear: is the flagged thing gone? Did the fix change the music (a different note, a missing hit)? Can you hear the seam?
+
+Heuristic detectors flag candidates, not verdicts: an intentional riser or noise sweep can be flagged as a 'hiss burst'.

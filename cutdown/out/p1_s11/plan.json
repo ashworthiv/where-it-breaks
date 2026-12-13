@@ -1,0 +1,201 @@
+{
+  "cue": "audit/outputs/05_cutdowns_60_30_15_06/p1_s11_t2a_60s.wav",
+  "source_s": 60.0,
+  "source_lufs": -15.03,
+  "analysis": {
+    "tempo": 95.7,
+    "downbeat_phase": 3,
+    "downbeat_phase_scores": [
+      186.1,
+      213.5,
+      182.7,
+      337.2
+    ],
+    "downbeats": [
+      2.508,
+      5.016,
+      7.512,
+      10.019,
+      12.516,
+      15.023,
+      17.519,
+      20.016,
+      22.512,
+      25.008,
+      27.516,
+      30.023,
+      32.508,
+      35.016,
+      37.512,
+      40.02,
+      42.516,
+      45.023,
+      47.52,
+      50.016,
+      52.524,
+      55.02,
+      57.516
+    ],
+    "sections": [
+      2.507755102040816,
+      10.019410430839002,
+      20.01560090702948,
+      30.023401360544216
+    ],
+    "assumptions": [
+      "4/4 meter",
+      "steady tempo (single global tempo estimate)"
+    ]
+  },
+  "n_beats": 92,
+  "plans": [
+    {
+      "target_s": 30.0,
+      "bar_s": 2.497,
+      "body_bars": 10,
+      "body_end_s": 25.008,
+      "ending_window": [
+        25.008,
+        30.0
+      ],
+      "segments": [
+        {
+          "src_start": 2.508,
+          "src_end": 7.512,
+          "bars": [
+            0,
+            2
+          ],
+          "out_start": 0.0
+        },
+        {
+          "src_start": 37.512,
+          "src_end": 57.516,
+          "bars": [
+            14,
+            22
+          ],
+          "out_start": 5.004
+        }
+      ],
+      "splices_out_s": [
+        5.004
+      ],
+      "continue_from_src_s": 57.516,
+      "naive": {
+        "file": "cutdown/out/p1_s11/cut30_naive.wav",
+        "lufs_in": -14.48,
+        "lufs_out": -17.16,
+        "gain_db": -0.54,
+        "gain_reduced_for_true_peak": true
+      },
+      "inpaint": {
+        "file": "cutdown/out/p1_s11/cut30_inpaint.wav",
+        "window": [
+          25.008,
+          30.0
+        ],
+        "seed": 11,
+        "lufs_in": -14.36,
+        "lufs_out": -17.23,
+        "gain_db": -0.66,
+        "gain_reduced_for_true_peak": true
+      }
+    },
+    {
+      "target_s": 15.0,
+      "bar_s": 2.497,
+      "body_bars": 4,
+      "body_end_s": 10.019,
+      "ending_window": [
+        10.019,
+        15.0
+      ],
+      "segments": [
+        {
+          "src_start": 2.508,
+          "src_end": 5.016,
+          "bars": [
+            0,
+            1
+          ],
+          "out_start": 0.0
+        },
+        {
+          "src_start": 37.512,
+          "src_end": 45.023,
+          "bars": [
+            14,
+            17
+          ],
+          "out_start": 2.508
+        }
+      ],
+      "splices_out_s": [
+        2.508
+      ],
+      "continue_from_src_s": 45.023,
+      "naive": {
+        "file": "cutdown/out/p1_s11/cut15_naive.wav",
+        "lufs_in": -15.0,
+        "lufs_out": -16.99,
+        "gain_db": -0.03,
+        "gain_reduced_for_true_peak": true
+      },
+      "inpaint": {
+        "file": "cutdown/out/p1_s11/cut15_inpaint.wav",
+        "window": [
+          10.019,
+          15.0
+        ],
+        "seed": 11,
+        "lufs_in": -14.69,
+        "lufs_out": -16.88,
+        "gain_db": -0.34,
+        "gain_reduced_for_true_peak": true
+      }
+    },
+    {
+      "target_s": 6.0,
+      "bar_s": 2.497,
+      "body_bars": 1,
+      "body_end_s": 2.508,
+      "ending_window": [
+        2.508,
+        6.0
+      ],
+      "segments": [
+        {
+          "src_start": 37.512,
+          "src_end": 40.02,
+          "bars": [
+            14,
+            15
+          ],
+          "out_start": 0.0
+        }
+      ],
+      "splices_out_s": [],
+      "continue_from_src_s": 40.02,
+      "naive": {
+        "file": "cutdown/out/p1_s11/cut06_naive.wav",
+        "lufs_in": -15.17,
+        "lufs_out": -16.52,
+        "gain_db": 0.14,
+        "gain_reduced_for_true_peak": true
+      },
+      "inpaint": {
+        "file": "cutdown/out/p1_s11/cut06_inpaint.wav",
+        "window": [
+          2.508,
+          6.0
+        ],
+        "seed": 11,
+        "lufs_in": -14.64,
+        "lufs_out": -16.65,
+        "gain_db": -0.39,
+        "gain_reduced_for_true_peak": true
+      }
+    }
+  ]
+}

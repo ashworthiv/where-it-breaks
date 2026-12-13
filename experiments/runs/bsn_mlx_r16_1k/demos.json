@@ -1,0 +1,4 @@
+[
+ {"prompt": "solo bassoon, legato phrase, mid register, mezzo-piano, D minor, rubato, mysterious, stereo pair, concert hall", "cfg": 7, "seed": 1, "steps": 50, "duration": 15},
+ {"prompt": "solo bassoon, staccato, high register, forte, G major, rubato, playful, stereo pair, concert hall", "cfg": 7, "seed": 2, "steps": 50, "duration": 15}
+]

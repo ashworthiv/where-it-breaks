@@ -1,0 +1,138 @@
+{
+  "model": "medium",
+  "seeds": [
+    11,
+    22,
+    33
+  ],
+  "steps": 8,
+  "cfg": 1.0,
+  "briefs": {
+    "01_car_spot_30": {
+      "duration": 30,
+      "spec": {
+        "bpm": 120,
+        "key": "A major",
+        "hits": [
+          28.0
+        ]
+      },
+      "prompts": [
+        "Driving optimistic indie rock, electric guitars, live drums, bass, 120 BPM, A major, builds and lifts halfway, ends on one big final hit",
+        "Upbeat cinematic indie rock for a car commercial, 120 BPM, A major, energetic drums, bright guitars, one big ending hit then ring out"
+      ]
+    },
+    "02_sonic_logo_3s": {
+      "duration": 3,
+      "spec": {
+        "key": "A# major"
+      },
+      "prompts": [
+        "Short sonic logo, warm bright piano and soft mallets, four notes resolving to the tonic, Bb major, shimmer on the last note",
+        "Three-second corporate mnemonic, piano and glockenspiel, Bb major, uplifting, clean ending",
+        "Bank sonic logo, gentle piano motif, Bb major, final note rings out"
+      ]
+    },
+    "03_trailer_build": {
+      "duration": 45,
+      "spec": {
+        "bpm": 100,
+        "hits": [
+          38.0,
+          44.0
+        ]
+      },
+      "prompts": [
+        "Hybrid orchestral trailer, tense low string ostinato, synth pulse, 100 BPM, building riser into a massive braam hit, then silence, then a final stab",
+        "Epic movie trailer teaser, dark tension, pulsing synths, 100 BPM, rising riser, huge impact hit, short button ending"
+      ]
+    },
+    "04_library_alt_mixes": {
+      "duration": 120,
+      "spec": {
+        "bpm": 124,
+        "key": "C major"
+      },
+      "prompts": [
+        "Upbeat corporate technology music, 124 BPM, C major, bright synths, piano, claps, clear intro, verse, chorus, and a real ending",
+        "Positive modern tech corporate track, 124 BPM, C major, plucks and pads, punchy drums, structured with intro and outro"
+      ]
+    },
+    "05_cutdowns_60_30_15_06": {
+      "duration": 60,
+      "extra_durations": [
+        30,
+        15,
+        6
+      ],
+      "spec": {
+        "bpm": 96,
+        "key": "G major",
+        "lufs_target": -24
+      },
+      "prompts": [
+        "Uplifting acoustic pop, strummed acoustic guitar, claps, glockenspiel, warm bass, 96 BPM, G major, hopeful",
+        "Feel-good acoustic pop for a telecom ad, ukulele and acoustic guitar, hand claps, 96 BPM, G major, catchy hook"
+      ]
+    },
+    "06_game_loop_bed": {
+      "duration": 120,
+      "spec": {
+        "bpm": 84,
+        "key": "D major",
+        "loop": true
+      },
+      "prompts": [
+        "Cozy fantasy village exploration music, acoustic guitar, flute, light hand percussion, 84 BPM, D major, gentle, seamless loop",
+        "Calm video game background loop, fingerpicked guitar, wooden flute, soft shaker, 84 BPM, D major"
+      ]
+    },
+    "07_tv_promo_key_bpm": {
+      "duration": 30,
+      "spec": {
+        "bpm": 128,
+        "key": "F# minor"
+      },
+      "prompts": [
+        "Dark pulsing electronic, F# minor, 128 BPM, tense synth bass, crime drama promo",
+        "Dark crime drama TV promo music, driving electronic pulse, 128 BPM, F# minor, minimal, ominous",
+        "Ominous techno pulse, 128 BPM, key of F sharp minor, analog synths, cinematic tension"
+      ]
+    },
+    "08_podcast_intro_outro": {
+      "pair": true,
+      "spec": {
+        "bpm": 90,
+        "key": "F major",
+        "lufs_target": -16
+      },
+      "prompts": [
+        "Lo-fi indie, Rhodes electric piano, upright bass, brushed drums, 90 BPM, F major, warm and curious",
+        "Warm jazzy lo-fi podcast theme, Rhodes, double bass, brush kit, 90 BPM, F major"
+      ]
+    },
+    "09_retail_instore_broadcast_safe": {
+      "duration": 180,
+      "spec": {
+        "bpm": 115,
+        "key": "A minor",
+        "lufs_target": -14
+      },
+      "prompts": [
+        "Feel-good nu-disco instrumental, 115 BPM, A minor, funky bass, disco strings, four-on-the-floor, no vocals",
+        "Instrumental nu disco for a clothing store, groovy bassline, guitar licks, 115 BPM, A minor, upbeat, clean ending"
+      ]
+    },
+    "10_remix_supplied_stem": {
+      "a2a": true,
+      "spec": {
+        "bpm": 122,
+        "key": "E minor"
+      },
+      "prompts": [
+        "Deep house, 122 BPM, E minor, four-on-the-floor kick, warm sub bass, chords",
+        "Deep house remix, 122 BPM, E minor, shuffled hats, rolling bassline"
+      ]
+    }
+  }
+}

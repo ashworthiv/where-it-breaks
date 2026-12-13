@@ -1,0 +1,76 @@
+{
+ "source": "audit/outputs/03_trailer_build/p2_s11_t2a_45s.wav",
+ "regions": [
+  {
+   "index": 0,
+   "types": [
+    "hiss_burst"
+   ],
+   "start_s": 10.031,
+   "end_s": 10.5883,
+   "before": {
+    "hf_ratio_dev_db": 5.84,
+    "still_flagged": [
+     "hiss_burst"
+    ]
+   },
+   "after": {
+    "hf_ratio_dev_db": 14.33,
+    "still_flagged": [
+     "hiss_burst"
+    ]
+   },
+   "seam_in": 3.3,
+   "seam_out": 4.9,
+   "seam_in_orig": 2.9,
+   "seam_out_orig": 3.6
+  },
+  {
+   "index": 1,
+   "types": [
+    "hiss_burst"
+   ],
+   "start_s": 25.9135,
+   "end_s": 26.3779,
+   "before": {
+    "hf_ratio_dev_db": 3.28,
+    "still_flagged": [
+     "hiss_burst"
+    ]
+   },
+   "after": {
+    "hf_ratio_dev_db": 3.7,
+    "still_flagged": []
+   },
+   "seam_in": 3.7,
+   "seam_out": 6.7,
+   "seam_in_orig": 3.0,
+   "seam_out_orig": 3.5
+  },
+  {
+   "index": 2,
+   "types": [
+    "hf_collapse"
+   ],
+   "start_s": 32.1364,
+   "end_s": 32.4151,
+   "before": {
+    "hf_ratio_dev_db": -12.06,
+    "still_flagged": [
+     "hf_collapse"
+    ]
+   },
+   "after": {
+    "hf_ratio_dev_db": -2.67,
+    "still_flagged": []
+   },
+   "seam_in": 4.9,
+   "seam_out": 8.2,
+   "seam_in_orig": 6.0,
+   "seam_out_orig": 10.1
+  }
+ ],
+ "untouched_residual_dbfs": -240.0,
+ "regions_total_before": 9,
+ "regions_total_after": 6
+}

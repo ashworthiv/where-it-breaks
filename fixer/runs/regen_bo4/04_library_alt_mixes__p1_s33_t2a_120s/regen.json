@@ -1,0 +1,94 @@
+{
+ "source": "audit/outputs/04_library_alt_mixes/p1_s33_t2a_120s.wav",
+ "prompt": "Upbeat corporate technology music, 124 BPM, C major, bright synths, piano, claps, clear intro, verse, chorus, and a real ending",
+ "source_seed": 33,
+ "duration": 120.0,
+ "model": "SA3 medium, MLX, float out",
+ "crossfade_ms": 20.0,
+ "regions": [
+  {
+   "index": 0,
+   "types": [
+    "hf_collapse"
+   ],
+   "frames": [
+    438,
+    441
+   ],
+   "start_s": 40.6814,
+   "end_s": 40.96,
+   "seed": 1034,
+   "level_match_gain": 0.9835,
+   "render_peak": 1.3568,
+   "cmd": "fixer/sa3_float.py --dit medium --decoder same-l --prompt Upbeat corporate technology music, 124 BPM, C major, bright synths, piano, claps, clear intro, verse, chorus, and a real ending --init-audio audit/outputs/04_library_alt_mixes/p1_s33_t2a_120s.wav --inpaint-range 40.681361,40.960000 --seconds 120 --seed 1034 --out fixer/runs/regen_bo4/04_library_alt_mixes__p1_s33_t2a_120s/regions/r0_cand1.wav",
+   "candidates": 4,
+   "hf_gap_to_context_db": {
+    "before": 5.62,
+    "chosen": 4.89,
+    "all": [
+     4.89,
+     5.65,
+     6.34,
+     6.92
+    ]
+   }
+  },
+  {
+   "index": 1,
+   "types": [
+    "hf_collapse",
+    "smear"
+   ],
+   "frames": [
+    902,
+    907
+   ],
+   "start_s": 83.7776,
+   "end_s": 84.242,
+   "seed": 1136,
+   "level_match_gain": 0.9949,
+   "render_peak": 1.3568,
+   "cmd": "fixer/sa3_float.py --dit medium --decoder same-l --prompt Upbeat corporate technology music, 124 BPM, C major, bright synths, piano, claps, clear intro, verse, chorus, and a real ending --init-audio audit/outputs/04_library_alt_mixes/p1_s33_t2a_120s.wav --inpaint-range 83.777596,84.241995 --seconds 120 --seed 1136 --out fixer/runs/regen_bo4/04_library_alt_mixes__p1_s33_t2a_120s/regions/r1_cand3.wav",
+   "candidates": 4,
+   "hf_gap_to_context_db": {
+    "before": 0.92,
+    "chosen": 0.02,
+    "all": [
+     0.02,
+     0.05,
+     0.43,
+     1.16
+    ]
+   }
+  },
+  {
+   "index": 2,
+   "types": [
+    "hf_collapse"
+   ],
+   "frames": [
+    907,
+    910
+   ],
+   "start_s": 84.242,
+   "end_s": 84.5206,
+   "seed": 1233,
+   "level_match_gain": 0.9985,
+   "render_peak": 1.3568,
+   "cmd": "fixer/sa3_float.py --dit medium --decoder same-l --prompt Upbeat corporate technology music, 124 BPM, C major, bright synths, piano, claps, clear intro, verse, chorus, and a real ending --init-audio audit/outputs/04_library_alt_mixes/p1_s33_t2a_120s.wav --inpaint-range 84.241995,84.520635 --seconds 120 --seed 1233 --out fixer/runs/regen_bo4/04_library_alt_mixes__p1_s33_t2a_120s/regions/r2_cand0.wav",
+   "candidates": 4,
+   "hf_gap_to_context_db": {
+    "before": 6.28,
+    "chosen": 5.08,
+    "all": [
+     5.08,
+     7.21,
+     9.14,
+     13.45
+    ]
+   }
+  }
+ ],
+ "listen_gain_db": -1.0,
+ "fixed_peak": 1.0
+}

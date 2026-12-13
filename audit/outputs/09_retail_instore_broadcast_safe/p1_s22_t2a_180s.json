@@ -1,0 +1,25 @@
+{
+  "brief": "09_retail_instore_broadcast_safe",
+  "mode": "t2a",
+  "prompt": "Feel-good nu-disco instrumental, 115 BPM, A minor, funky bass, disco strings, four-on-the-floor, no vocals",
+  "model": "stable-audio-3 medium (MLX runtime, post-trained ARC weights, stabilityai/stable-audio-3-optimized)",
+  "seed": 22,
+  "steps": 8,
+  "cfg": 1.0,
+  "duration": 180,
+  "init_audio": "",
+  "init_noise_level": null,
+  "inpaint_range": null,
+  "spec": {
+    "bpm": 115,
+    "key": "A minor",
+    "lufs_target": -14
+  },
+  "note": "",
+  "gen_wall_s_reported": 50.53,
+  "peak_ram_reported": "4.14 GB",
+  "process_wall_s": 51.05,
+  "decoder_raw_peak": 1.281,
+  "decoder_raw_rms": 0.179,
+  "date": "2026-12-09 21:50"
+}

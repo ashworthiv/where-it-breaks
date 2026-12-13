@@ -1,0 +1,991 @@
+{
+ "src": "audit/outputs/05_cutdowns_60_30_15_06/p2_s11_t2a_60s.wav",
+ "src_seconds": 60.0,
+ "src_lufs": -16.06,
+ "src_dbtp": 0.32,
+ "target_lufs": -16.06,
+ "tp_ceiling_dbtp": -1.0,
+ "prompt": "Feel-good acoustic pop for a telecom ad, ukulele and acoustic guitar, hand claps, 96 BPM, G major, catchy hook",
+ "seed_base": 1000,
+ "candidates": 4,
+ "analysis": {
+  "tempo": 95.7,
+  "prompt_bpm": 96.0,
+  "downbeat_phase": 2,
+  "downbeat_phase_scores": [
+   252.2,
+   215.4,
+   263.2,
+   191.4
+  ],
+  "downbeat_confidence": 0.042,
+  "first_downbeat_s": 1.858,
+  "n_downbeats": 23,
+  "assumptions": [
+   "4/4 meter",
+   "steady tempo (single global tempo estimate)"
+  ]
+ },
+ "cuts": [
+  {
+   "length_s": 30.0,
+   "target_s": 30.0,
+   "target_samples": 1323000,
+   "kind": "intro + hook",
+   "bar_s": 2.5075,
+   "body_samples": 1075158,
+   "body_end_s": 24.38,
+   "ending_window_s": [
+    24.38,
+    30.0
+   ],
+   "segments": [
+    {
+     "src_start_s": 0.0,
+     "src_end_s": 6.861,
+     "out_start_s": 0.0,
+     "src": [
+      0,
+      302570
+     ]
+    },
+    {
+     "src_start_s": 34.354,
+     "src_end_s": 51.873,
+     "out_start_s": 6.861,
+     "src": [
+      1515011,
+      2287599
+     ]
+    }
+   ],
+   "splices_out_s": [
+    6.861
+   ],
+   "first_span_src_start_s": 0.0,
+   "hit_s": null,
+   "notes": [],
+   "body_bit_identical_to_source_outside_crossfades": true,
+   "ending_prompt": "Feel-good acoustic pop for a telecom ad, ukulele and acoustic guitar, hand claps, 96 BPM, G major, catchy hook, final ending, last chord rings out",
+   "machine": {
+    "file": "cutdown/out/v1/p2_s11/30s/machine.wav",
+    "seed": 1000,
+    "mode": "open",
+    "ending_score": 75.0,
+    "last_onset_s": 27.788,
+    "last_onset_offset_from_beat_ms": 273.3,
+    "inpaint_frames": [
+     262,
+     323
+    ],
+    "inpaint_s": [
+     24.33451,
+     30.0
+    ],
+    "body_bit_identical_before_ending": true,
+    "samples": 1323000,
+    "length_exact": true,
+    "lufs": -16.07,
+    "dbtp": -1.15,
+    "sample_peak_dbfs": -1.16,
+    "tail_verdict": "fades/decays out",
+    "tail_last500ms_db": -48.8,
+    "tail_final50ms_db": -84.8,
+    "loudness": {
+     "lufs_in": -15.84,
+     "lufs": -16.07,
+     "dbtp": -1.15,
+     "gain_db": -0.21,
+     "limiter_max_gr_db": 0.76,
+     "limiter_pct_time_over_1db_gr": 0.0,
+     "spec_met": true
+    },
+    "hit": null
+   },
+   "naive": {
+    "file": "cutdown/out/v1/p2_s11/30s/naive.wav",
+    "fade_s": 2.508,
+    "samples": 1323000,
+    "length_exact": true,
+    "lufs": -16.06,
+    "dbtp": -1.15,
+    "sample_peak_dbfs": -1.16,
+    "tail_verdict": "fades/decays out",
+    "tail_last500ms_db": -34.5,
+    "tail_final50ms_db": -63.7,
+    "loudness": {
+     "lufs_in": -15.82,
+     "lufs": -16.06,
+     "dbtp": -1.15,
+     "gain_db": -0.23,
+     "limiter_max_gr_db": 0.74,
+     "limiter_pct_time_over_1db_gr": 0.0,
+     "spec_met": true
+    }
+   },
+   "candidates": [
+    {
+     "seed": 1000,
+     "mode": "open",
+     "render_wall_s": 12.25,
+     "raw": "cutdown/out/v1/p2_s11/30s/raw/seed1000_open.wav",
+     "inpaint_frames": [
+      262,
+      323
+     ],
+     "inpaint_s": [
+      24.33451,
+      30.0
+     ],
+     "runtime_mask_latents": [
+      262,
+      323,
+      323
+     ],
+     "level_match_gain": 0.9977,
+     "render_raw_peak": 0.995,
+     "body_bit_identical_before_ending": true,
+     "cmd": "fixer/sa3_float.py --dit medium --decoder same-l --prompt Feel-good acoustic pop for a telecom ad, ukulele and acoustic guitar, hand claps, 96 BPM, G major, catchy hook, final ending, last chord rings out --init-audio cutdown/out/v1/p2_s11/30s/raw/init.wav --inpaint-range 24.33451247165533,30.00017006802721 --seconds 30.00017006802721 --seed 1000 --out cutdown/out/v1/p2_s11/30s/raw/seed1000_open.wav",
+     "metrics": {
+      "score": 75.0,
+      "parts": {
+       "decay": 1.0,
+       "on_beat": 0.0,
+       "dead_air": 1.0,
+       "peaks": 1.0
+      },
+      "weights": {
+       "decay": 0.4,
+       "on_beat": 0.25,
+       "dead_air": 0.2,
+       "peaks": 0.15
+      },
+      "ending_level_vs_body_db": 1.6,
+      "last200ms_vs_ending_peak_db": -51.9,
+      "trailing_near_silence_s": 0.17,
+      "last_onset_s": 27.788,
+      "last_onset_offset_from_beat_ms": 273.3,
+      "ending_peak_over_body_db": -1.03,
+      "hit": null,
+      "silent_ending_gate": false
+     },
+     "file": "cutdown/out/v1/p2_s11/30s/candidates/seed1000_open.wav",
+     "delivered": {
+      "lufs_in": -15.84,
+      "lufs": -16.07,
+      "dbtp": -1.15,
+      "gain_db": -0.21,
+      "limiter_max_gr_db": 0.76,
+      "limiter_pct_time_over_1db_gr": 0.0,
+      "spec_met": true
+     }
+    },
+    {
+     "seed": 1001,
+     "mode": "anchor",
+     "render_wall_s": 13.93,
+     "raw": "cutdown/out/v1/p2_s11/30s/raw/seed1001_anchor.wav",
+     "inpaint_frames": [
+      262,
+      319
+     ],
+     "inpaint_s": [
+      24.33451,
+      29.62866
+     ],
+     "runtime_mask_latents": [
+      262,
+      319,
+      323
+     ],
+     "level_match_gain": 0.9979,
+     "render_raw_peak": 0.995,
+     "body_bit_identical_before_ending": true,
+     "cmd": "fixer/sa3_float.py --dit medium --decoder same-l --prompt Feel-good acoustic pop for a telecom ad, ukulele and acoustic guitar, hand claps, 96 BPM, G major, catchy hook, final ending, last chord rings out --init-audio cutdown/out/v1/p2_s11/30s/raw/init.wav --inpaint-range 24.33451247165533,29.628662131519274 --seconds 30.00017006802721 --seed 1001 --out cutdown/out/v1/p2_s11/30s/raw/seed1001_anchor.wav",
+     "metrics": {
+      "score": 75.0,
+      "parts": {
+       "decay": 1.0,
+       "on_beat": 0.0,
+       "dead_air": 1.0,
+       "peaks": 1.0
+      },
+      "weights": {
+       "decay": 0.4,
+       "on_beat": 0.25,
+       "dead_air": 0.2,
+       "peaks": 0.15
+      },
+      "ending_level_vs_body_db": 2.2,
+      "last200ms_vs_ending_peak_db": -89.3,
+      "trailing_near_silence_s": 0.47,
+      "last_onset_s": 25.361,
+      "last_onset_offset_from_beat_ms": -272.5,
+      "ending_peak_over_body_db": 0.45,
+      "hit": null,
+      "silent_ending_gate": false
+     },
+     "file": "cutdown/out/v1/p2_s11/30s/candidates/seed1001_anchor.wav",
+     "delivered": {
+      "lufs_in": -15.82,
+      "lufs": -16.07,
+      "dbtp": -1.15,
+      "gain_db": -0.24,
+      "limiter_max_gr_db": 0.73,
+      "limiter_pct_time_over_1db_gr": 0.0,
+      "spec_met": true
+     }
+    },
+    {
+     "seed": 1002,
+     "mode": "open",
+     "render_wall_s": 12.43,
+     "raw": "cutdown/out/v1/p2_s11/30s/raw/seed1002_open.wav",
+     "inpaint_frames": [
+      262,
+      323
+     ],
+     "inpaint_s": [
+      24.33451,
+      30.0
+     ],
+     "runtime_mask_latents": [
+      262,
+      323,
+      323
+     ],
+     "level_match_gain": 0.9972,
+     "render_raw_peak": 1.042,
+     "body_bit_identical_before_ending": true,
+     "cmd": "fixer/sa3_float.py --dit medium --decoder same-l --prompt Feel-good acoustic pop for a telecom ad, ukulele and acoustic guitar, hand claps, 96 BPM, G major, catchy hook, final ending, last chord rings out --init-audio cutdown/out/v1/p2_s11/30s/raw/init.wav --inpaint-range 24.33451247165533,30.00017006802721 --seconds 30.00017006802721 --seed 1002 --out cutdown/out/v1/p2_s11/30s/raw/seed1002_open.wav",
+     "metrics": {
+      "score": 74.4,
+      "parts": {
+       "decay": 1.0,
+       "on_beat": 0.0,
+       "dead_air": 1.0,
+       "peaks": 0.96
+      },
+      "weights": {
+       "decay": 0.4,
+       "on_beat": 0.25,
+       "dead_air": 0.2,
+       "peaks": 0.15
+      },
+      "ending_level_vs_body_db": 0.9,
+      "last200ms_vs_ending_peak_db": -62.1,
+      "trailing_near_silence_s": 0.17,
+      "last_onset_s": 27.799,
+      "last_onset_offset_from_beat_ms": 284.9,
+      "ending_peak_over_body_db": 1.21,
+      "hit": null,
+      "silent_ending_gate": false
+     },
+     "file": "cutdown/out/v1/p2_s11/30s/candidates/seed1002_open.wav",
+     "delivered": {
+      "lufs_in": -15.82,
+      "lufs": -16.07,
+      "dbtp": -1.15,
+      "gain_db": -0.24,
+      "limiter_max_gr_db": 1.29,
+      "limiter_pct_time_over_1db_gr": 0.08,
+      "spec_met": true
+     }
+    },
+    {
+     "seed": 1003,
+     "mode": "anchor",
+     "render_wall_s": 11.98,
+     "raw": "cutdown/out/v1/p2_s11/30s/raw/seed1003_anchor.wav",
+     "inpaint_frames": [
+      262,
+      319
+     ],
+     "inpaint_s": [
+      24.33451,
+      29.62866
+     ],
+     "runtime_mask_latents": [
+      262,
+      319,
+      323
+     ],
+     "level_match_gain": 0.9971,
+     "render_raw_peak": 1.032,
+     "body_bit_identical_before_ending": true,
+     "cmd": "fixer/sa3_float.py --dit medium --decoder same-l --prompt Feel-good acoustic pop for a telecom ad, ukulele and acoustic guitar, hand claps, 96 BPM, G major, catchy hook, final ending, last chord rings out --init-audio cutdown/out/v1/p2_s11/30s/raw/init.wav --inpaint-range 24.33451247165533,29.628662131519274 --seconds 30.00017006802721 --seed 1003 --out cutdown/out/v1/p2_s11/30s/raw/seed1003_anchor.wav",
+     "metrics": {
+      "score": 71.7,
+      "parts": {
+       "decay": 1.0,
+       "on_beat": 0.0,
+       "dead_air": 0.86,
+       "peaks": 0.97
+      },
+      "weights": {
+       "decay": 0.4,
+       "on_beat": 0.25,
+       "dead_air": 0.2,
+       "peaks": 0.15
+      },
+      "ending_level_vs_body_db": 2.1,
+      "last200ms_vs_ending_peak_db": -89.1,
+      "trailing_near_silence_s": 1.22,
+      "last_onset_s": 25.367,
+      "last_onset_offset_from_beat_ms": -266.7,
+      "ending_peak_over_body_db": 1.13,
+      "hit": null,
+      "silent_ending_gate": false
+     },
+     "file": "cutdown/out/v1/p2_s11/30s/candidates/seed1003_anchor.wav",
+     "delivered": {
+      "lufs_in": -15.76,
+      "lufs": -16.07,
+      "dbtp": -1.15,
+      "gain_db": -0.29,
+      "limiter_max_gr_db": 1.13,
+      "limiter_pct_time_over_1db_gr": 0.05,
+      "spec_met": true
+     }
+    }
+   ]
+  },
+  {
+   "length_s": 15.0,
+   "target_s": 15.0,
+   "target_samples": 661500,
+   "kind": "intro + hook",
+   "bar_s": 2.5075,
+   "body_samples": 413658,
+   "body_end_s": 9.38,
+   "ending_window_s": [
+    9.38,
+    15.0
+   ],
+   "segments": [
+    {
+     "src_start_s": 0.0,
+     "src_end_s": 4.365,
+     "out_start_s": 0.0,
+     "src": [
+      0,
+      192496
+     ]
+    },
+    {
+     "src_start_s": 34.354,
+     "src_end_s": 39.369,
+     "out_start_s": 4.365,
+     "src": [
+      1515011,
+      1736173
+     ]
+    }
+   ],
+   "splices_out_s": [
+    4.365
+   ],
+   "first_span_src_start_s": 0.0,
+   "hit_s": null,
+   "notes": [],
+   "body_bit_identical_to_source_outside_crossfades": true,
+   "ending_prompt": "Feel-good acoustic pop for a telecom ad, ukulele and acoustic guitar, hand claps, 96 BPM, G major, catchy hook, final ending, last chord rings out",
+   "machine": {
+    "file": "cutdown/out/v1/p2_s11/15s/machine.wav",
+    "seed": 1000,
+    "mode": "open",
+    "ending_score": 75.0,
+    "last_onset_s": 10.274,
+    "last_onset_offset_from_beat_ms": 267.2,
+    "inpaint_frames": [
+     100,
+     162
+    ],
+    "inpaint_s": [
+     9.28798,
+     15.0
+    ],
+    "body_bit_identical_before_ending": true,
+    "samples": 661500,
+    "length_exact": true,
+    "lufs": -16.07,
+    "dbtp": -1.15,
+    "sample_peak_dbfs": -1.16,
+    "tail_verdict": "ends (silent by end)",
+    "tail_last500ms_db": -79.8,
+    "tail_final50ms_db": -100.0,
+    "loudness": {
+     "lufs_in": -15.74,
+     "lufs": -16.07,
+     "dbtp": -1.15,
+     "gain_db": -0.32,
+     "limiter_max_gr_db": 0.44,
+     "limiter_pct_time_over_1db_gr": 0.0,
+     "spec_met": true
+    },
+    "hit": null
+   },
+   "naive": {
+    "file": "cutdown/out/v1/p2_s11/15s/naive.wav",
+    "fade_s": 2.508,
+    "samples": 661500,
+    "length_exact": true,
+    "lufs": -16.07,
+    "dbtp": -1.15,
+    "sample_peak_dbfs": -1.16,
+    "tail_verdict": "fades/decays out",
+    "tail_last500ms_db": -34.2,
+    "tail_final50ms_db": -51.9,
+    "loudness": {
+     "lufs_in": -15.97,
+     "lufs": -16.07,
+     "dbtp": -1.15,
+     "gain_db": -0.09,
+     "limiter_max_gr_db": 0.88,
+     "limiter_pct_time_over_1db_gr": 0.0,
+     "spec_met": true
+    }
+   },
+   "candidates": [
+    {
+     "seed": 1000,
+     "mode": "open",
+     "render_wall_s": 7.83,
+     "raw": "cutdown/out/v1/p2_s11/15s/raw/seed1000_open.wav",
+     "inpaint_frames": [
+      100,
+      162
+     ],
+     "inpaint_s": [
+      9.28798,
+      15.0
+     ],
+     "runtime_mask_latents": [
+      100,
+      162,
+      162
+     ],
+     "level_match_gain": 0.9939,
+     "render_raw_peak": 1.039,
+     "body_bit_identical_before_ending": true,
+     "cmd": "fixer/sa3_float.py --dit medium --decoder same-l --prompt Feel-good acoustic pop for a telecom ad, ukulele and acoustic guitar, hand claps, 96 BPM, G major, catchy hook, final ending, last chord rings out --init-audio cutdown/out/v1/p2_s11/15s/raw/init.wav --inpaint-range 9.287981859410431,15.046519274376417 --seconds 15.046519274376417 --seed 1000 --out cutdown/out/v1/p2_s11/15s/raw/seed1000_open.wav",
+     "metrics": {
+      "score": 75.0,
+      "parts": {
+       "decay": 1.0,
+       "on_beat": 0.0,
+       "dead_air": 1.0,
+       "peaks": 1.0
+      },
+      "weights": {
+       "decay": 0.4,
+       "on_beat": 0.25,
+       "dead_air": 0.2,
+       "peaks": 0.15
+      },
+      "ending_level_vs_body_db": 2.9,
+      "last200ms_vs_ending_peak_db": -85.8,
+      "trailing_near_silence_s": 0.51,
+      "last_onset_s": 10.274,
+      "last_onset_offset_from_beat_ms": 267.2,
+      "ending_peak_over_body_db": 0.56,
+      "hit": null,
+      "silent_ending_gate": false
+     },
+     "file": "cutdown/out/v1/p2_s11/15s/candidates/seed1000_open.wav",
+     "delivered": {
+      "lufs_in": -15.74,
+      "lufs": -16.07,
+      "dbtp": -1.15,
+      "gain_db": -0.32,
+      "limiter_max_gr_db": 0.44,
+      "limiter_pct_time_over_1db_gr": 0.0,
+      "spec_met": true
+     }
+    },
+    {
+     "seed": 1001,
+     "mode": "anchor",
+     "render_wall_s": 8.46,
+     "raw": "cutdown/out/v1/p2_s11/15s/raw/seed1001_anchor.wav",
+     "inpaint_frames": [
+      100,
+      158
+     ],
+     "inpaint_s": [
+      9.28798,
+      14.67501
+     ],
+     "runtime_mask_latents": [
+      100,
+      158,
+      162
+     ],
+     "level_match_gain": 0.9938,
+     "render_raw_peak": 1.039,
+     "body_bit_identical_before_ending": true,
+     "cmd": "fixer/sa3_float.py --dit medium --decoder same-l --prompt Feel-good acoustic pop for a telecom ad, ukulele and acoustic guitar, hand claps, 96 BPM, G major, catchy hook, final ending, last chord rings out --init-audio cutdown/out/v1/p2_s11/15s/raw/init.wav --inpaint-range 9.287981859410431,14.675011337868481 --seconds 15.046519274376417 --seed 1001 --out cutdown/out/v1/p2_s11/15s/raw/seed1001_anchor.wav",
+     "metrics": {
+      "score": 75.0,
+      "parts": {
+       "decay": 1.0,
+       "on_beat": 0.0,
+       "dead_air": 1.0,
+       "peaks": 1.0
+      },
+      "weights": {
+       "decay": 0.4,
+       "on_beat": 0.25,
+       "dead_air": 0.2,
+       "peaks": 0.15
+      },
+      "ending_level_vs_body_db": 1.3,
+      "last200ms_vs_ending_peak_db": -89.8,
+      "trailing_near_silence_s": 0.36,
+      "last_onset_s": 10.303,
+      "last_onset_offset_from_beat_ms": 296.2,
+      "ending_peak_over_body_db": -1.05,
+      "hit": null,
+      "silent_ending_gate": false
+     },
+     "file": "cutdown/out/v1/p2_s11/15s/candidates/seed1001_anchor.wav",
+     "delivered": {
+      "lufs_in": -15.97,
+      "lufs": -16.07,
+      "dbtp": -1.15,
+      "gain_db": -0.09,
+      "limiter_max_gr_db": 0.44,
+      "limiter_pct_time_over_1db_gr": 0.0,
+      "spec_met": true
+     }
+    },
+    {
+     "seed": 1002,
+     "mode": "open",
+     "render_wall_s": 9.26,
+     "raw": "cutdown/out/v1/p2_s11/15s/raw/seed1002_open.wav",
+     "inpaint_frames": [
+      100,
+      162
+     ],
+     "inpaint_s": [
+      9.28798,
+      15.0
+     ],
+     "runtime_mask_latents": [
+      100,
+      162,
+      162
+     ],
+     "level_match_gain": 0.9937,
+     "render_raw_peak": 1.039,
+     "body_bit_identical_before_ending": true,
+     "cmd": "fixer/sa3_float.py --dit medium --decoder same-l --prompt Feel-good acoustic pop for a telecom ad, ukulele and acoustic guitar, hand claps, 96 BPM, G major, catchy hook, final ending, last chord rings out --init-audio cutdown/out/v1/p2_s11/15s/raw/init.wav --inpaint-range 9.287981859410431,15.046519274376417 --seconds 15.046519274376417 --seed 1002 --out cutdown/out/v1/p2_s11/15s/raw/seed1002_open.wav",
+     "metrics": {
+      "score": 75.0,
+      "parts": {
+       "decay": 1.0,
+       "on_beat": 0.0,
+       "dead_air": 1.0,
+       "peaks": 1.0
+      },
+      "weights": {
+       "decay": 0.4,
+       "on_beat": 0.25,
+       "dead_air": 0.2,
+       "peaks": 0.15
+      },
+      "ending_level_vs_body_db": 1.1,
+      "last200ms_vs_ending_peak_db": -84.1,
+      "trailing_near_silence_s": 0.61,
+      "last_onset_s": 10.303,
+      "last_onset_offset_from_beat_ms": 296.2,
+      "ending_peak_over_body_db": -0.96,
+      "hit": null,
+      "silent_ending_gate": false
+     },
+     "file": "cutdown/out/v1/p2_s11/15s/candidates/seed1002_open.wav",
+     "delivered": {
+      "lufs_in": -15.79,
+      "lufs": -16.06,
+      "dbtp": -1.15,
+      "gain_db": -0.27,
+      "limiter_max_gr_db": 0.26,
+      "limiter_pct_time_over_1db_gr": 0.0,
+      "spec_met": true
+     }
+    },
+    {
+     "seed": 1003,
+     "mode": "anchor",
+     "render_wall_s": 8.49,
+     "raw": "cutdown/out/v1/p2_s11/15s/raw/seed1003_anchor.wav",
+     "inpaint_frames": [
+      100,
+      158
+     ],
+     "inpaint_s": [
+      9.28798,
+      14.67501
+     ],
+     "runtime_mask_latents": [
+      100,
+      158,
+      162
+     ],
+     "level_match_gain": 0.9937,
+     "render_raw_peak": 1.087,
+     "body_bit_identical_before_ending": true,
+     "cmd": "fixer/sa3_float.py --dit medium --decoder same-l --prompt Feel-good acoustic pop for a telecom ad, ukulele and acoustic guitar, hand claps, 96 BPM, G major, catchy hook, final ending, last chord rings out --init-audio cutdown/out/v1/p2_s11/15s/raw/init.wav --inpaint-range 9.287981859410431,14.675011337868481 --seconds 15.046519274376417 --seed 1003 --out cutdown/out/v1/p2_s11/15s/raw/seed1003_anchor.wav",
+     "metrics": {
+      "score": 70.3,
+      "parts": {
+       "decay": 1.0,
+       "on_beat": 0.0,
+       "dead_air": 0.86,
+       "peaks": 0.87
+      },
+      "weights": {
+       "decay": 0.4,
+       "on_beat": 0.25,
+       "dead_air": 0.2,
+       "peaks": 0.15
+      },
+      "ending_level_vs_body_db": 1.9,
+      "last200ms_vs_ending_peak_db": -90.6,
+      "trailing_near_silence_s": 1.21,
+      "last_onset_s": 10.309,
+      "last_onset_offset_from_beat_ms": 302.0,
+      "ending_peak_over_body_db": 1.63,
+      "hit": null,
+      "silent_ending_gate": false
+     },
+     "file": "cutdown/out/v1/p2_s11/15s/candidates/seed1003_anchor.wav",
+     "delivered": {
+      "lufs_in": -15.81,
+      "lufs": -16.12,
+      "dbtp": -1.15,
+      "gain_db": -0.24,
+      "limiter_max_gr_db": 1.69,
+      "limiter_pct_time_over_1db_gr": 0.33,
+      "spec_met": true
+     }
+    }
+   ]
+  },
+  {
+   "length_s": 6.0,
+   "target_s": 6.0,
+   "target_samples": 264600,
+   "kind": "hook only",
+   "bar_s": 2.5075,
+   "body_samples": 109545,
+   "body_end_s": 2.484,
+   "ending_window_s": [
+    2.484,
+    6.0
+   ],
+   "segments": [
+    {
+     "src_start_s": 34.354,
+     "src_end_s": 36.838,
+     "out_start_s": 0.0,
+     "src": [
+      1515011,
+      1624556
+     ]
+    }
+   ],
+   "splices_out_s": [],
+   "first_span_src_start_s": 34.354,
+   "hit_s": null,
+   "notes": [],
+   "body_bit_identical_to_source_outside_crossfades": true,
+   "ending_prompt": "Feel-good acoustic pop for a telecom ad, ukulele and acoustic guitar, hand claps, 96 BPM, G major, catchy hook, final ending, last chord rings out",
+   "machine": {
+    "file": "cutdown/out/v1/p2_s11/6s/machine.wav",
+    "seed": 1000,
+    "mode": "open",
+    "ending_score": 100.0,
+    "last_onset_s": 2.466,
+    "last_onset_offset_from_beat_ms": -17.7,
+    "inpaint_frames": [
+     26,
+     65
+    ],
+    "inpaint_s": [
+     2.41488,
+     6.0
+    ],
+    "body_bit_identical_before_ending": true,
+    "samples": 264600,
+    "length_exact": true,
+    "lufs": -16.09,
+    "dbtp": -1.15,
+    "sample_peak_dbfs": -1.22,
+    "tail_verdict": "ends (silent by end)",
+    "tail_last500ms_db": -99.6,
+    "tail_final50ms_db": -100.7,
+    "loudness": {
+     "lufs_in": -16.55,
+     "lufs": -16.09,
+     "dbtp": -1.15,
+     "gain_db": 0.49,
+     "limiter_max_gr_db": 0.58,
+     "limiter_pct_time_over_1db_gr": 0.0,
+     "spec_met": true
+    },
+    "hit": null
+   },
+   "naive": {
+    "file": "cutdown/out/v1/p2_s11/6s/naive.wav",
+    "fade_s": 2.508,
+    "samples": 264600,
+    "length_exact": true,
+    "lufs": -16.06,
+    "dbtp": -1.15,
+    "sample_peak_dbfs": -1.16,
+    "tail_verdict": "fades/decays out",
+    "tail_last500ms_db": -32.4,
+    "tail_final50ms_db": -44.0,
+    "loudness": {
+     "lufs_in": -16.17,
+     "lufs": -16.06,
+     "dbtp": -1.15,
+     "gain_db": 0.11,
+     "limiter_max_gr_db": 0.31,
+     "limiter_pct_time_over_1db_gr": 0.0,
+     "spec_met": true
+    }
+   },
+   "candidates": [
+    {
+     "seed": 1000,
+     "mode": "open",
+     "render_wall_s": 6.98,
+     "raw": "cutdown/out/v1/p2_s11/6s/raw/seed1000_open.wav",
+     "inpaint_frames": [
+      26,
+      65
+     ],
+     "inpaint_s": [
+      2.41488,
+      6.0
+     ],
+     "runtime_mask_latents": [
+      26,
+      65,
+      65
+     ],
+     "level_match_gain": 0.9858,
+     "render_raw_peak": 1.072,
+     "body_bit_identical_before_ending": true,
+     "cmd": "fixer/sa3_float.py --dit medium --decoder same-l --prompt Feel-good acoustic pop for a telecom ad, ukulele and acoustic guitar, hand claps, 96 BPM, G major, catchy hook, final ending, last chord rings out --init-audio cutdown/out/v1/p2_s11/6s/raw/init.wav --inpaint-range 2.414875283446712,6.037176870748299 --seconds 6.037176870748299 --seed 1000 --out cutdown/out/v1/p2_s11/6s/raw/seed1000_open.wav",
+     "metrics": {
+      "score": 100.0,
+      "parts": {
+       "decay": 1.0,
+       "on_beat": 1.0,
+       "dead_air": 1.0,
+       "peaks": 1.0
+      },
+      "weights": {
+       "decay": 0.4,
+       "on_beat": 0.25,
+       "dead_air": 0.2,
+       "peaks": 0.15
+      },
+      "ending_level_vs_body_db": 1.2,
+      "last200ms_vs_ending_peak_db": -83.7,
+      "trailing_near_silence_s": 0.99,
+      "last_onset_s": 2.466,
+      "last_onset_offset_from_beat_ms": -17.7,
+      "ending_peak_over_body_db": 0.6,
+      "hit": null,
+      "silent_ending_gate": false
+     },
+     "file": "cutdown/out/v1/p2_s11/6s/candidates/seed1000_open.wav",
+     "delivered": {
+      "lufs_in": -16.55,
+      "lufs": -16.09,
+      "dbtp": -1.15,
+      "gain_db": 0.49,
+      "limiter_max_gr_db": 0.58,
+      "limiter_pct_time_over_1db_gr": 0.0,
+      "spec_met": true
+     }
+    },
+    {
+     "seed": 1001,
+     "mode": "anchor",
+     "render_wall_s": 6.65,
+     "raw": "cutdown/out/v1/p2_s11/6s/raw/seed1001_anchor.wav",
+     "inpaint_frames": [
+      26,
+      61
+     ],
+     "inpaint_s": [
+      2.41488,
+      5.66567
+     ],
+     "runtime_mask_latents": [
+      26,
+      61,
+      65
+     ],
+     "level_match_gain": 0.9859,
+     "render_raw_peak": 1.072,
+     "body_bit_identical_before_ending": true,
+     "cmd": "fixer/sa3_float.py --dit medium --decoder same-l --prompt Feel-good acoustic pop for a telecom ad, ukulele and acoustic guitar, hand claps, 96 BPM, G major, catchy hook, final ending, last chord rings out --init-audio cutdown/out/v1/p2_s11/6s/raw/init.wav --inpaint-range 2.414875283446712,5.6656689342403626 --seconds 6.037176870748299 --seed 1001 --out cutdown/out/v1/p2_s11/6s/raw/seed1001_anchor.wav",
+     "metrics": {
+      "score": 97.0,
+      "parts": {
+       "decay": 1.0,
+       "on_beat": 1.0,
+       "dead_air": 0.94,
+       "peaks": 0.88
+      },
+      "weights": {
+       "decay": 0.4,
+       "on_beat": 0.25,
+       "dead_air": 0.2,
+       "peaks": 0.15
+      },
+      "ending_level_vs_body_db": 0.4,
+      "last200ms_vs_ending_peak_db": -88.4,
+      "trailing_near_silence_s": 1.09,
+      "last_onset_s": 2.472,
+      "last_onset_offset_from_beat_ms": -11.9,
+      "ending_peak_over_body_db": 1.62,
+      "hit": null,
+      "silent_ending_gate": false
+     },
+     "file": "cutdown/out/v1/p2_s11/6s/candidates/seed1001_anchor.wav",
+     "delivered": {
+      "lufs_in": -16.29,
+      "lufs": -16.06,
+      "dbtp": -1.15,
+      "gain_db": 0.34,
+      "limiter_max_gr_db": 1.54,
+      "limiter_pct_time_over_1db_gr": 0.69,
+      "spec_met": true
+     }
+    },
+    {
+     "seed": 1002,
+     "mode": "open",
+     "render_wall_s": 7.9,
+     "raw": "cutdown/out/v1/p2_s11/6s/raw/seed1002_open.wav",
+     "inpaint_frames": [
+      26,
+      65
+     ],
+     "inpaint_s": [
+      2.41488,
+      6.0
+     ],
+     "runtime_mask_latents": [
+      26,
+      65,
+      65
+     ],
+     "level_match_gain": 0.9859,
+     "render_raw_peak": 1.072,
+     "body_bit_identical_before_ending": true,
+     "cmd": "fixer/sa3_float.py --dit medium --decoder same-l --prompt Feel-good acoustic pop for a telecom ad, ukulele and acoustic guitar, hand claps, 96 BPM, G major, catchy hook, final ending, last chord rings out --init-audio cutdown/out/v1/p2_s11/6s/raw/init.wav --inpaint-range 2.414875283446712,6.037176870748299 --seconds 6.037176870748299 --seed 1002 --out cutdown/out/v1/p2_s11/6s/raw/seed1002_open.wav",
+     "metrics": {
+      "score": 75.0,
+      "parts": {
+       "decay": 1.0,
+       "on_beat": 0.0,
+       "dead_air": 1.0,
+       "peaks": 1.0
+      },
+      "weights": {
+       "decay": 0.4,
+       "on_beat": 0.25,
+       "dead_air": 0.2,
+       "peaks": 0.15
+      },
+      "ending_level_vs_body_db": 2.7,
+      "last200ms_vs_ending_peak_db": -76.9,
+      "trailing_near_silence_s": 0.99,
+      "last_onset_s": 4.103,
+      "last_onset_offset_from_beat_ms": -261.3,
+      "ending_peak_over_body_db": 0.97,
+      "hit": null,
+      "silent_ending_gate": false
+     },
+     "file": "cutdown/out/v1/p2_s11/6s/candidates/seed1002_open.wav",
+     "delivered": {
+      "lufs_in": -14.9,
+      "lufs": -16.06,
+      "dbtp": -1.88,
+      "gain_db": -1.16,
+      "limiter_max_gr_db": -0.0,
+      "limiter_pct_time_over_1db_gr": 0.0,
+      "spec_met": true
+     }
+    },
+    {
+     "seed": 1003,
+     "mode": "anchor",
+     "render_wall_s": 7.5,
+     "raw": "cutdown/out/v1/p2_s11/6s/raw/seed1003_anchor.wav",
+     "inpaint_frames": [
+      26,
+      61
+     ],
+     "inpaint_s": [
+      2.41488,
+      5.66567
+     ],
+     "runtime_mask_latents": [
+      26,
+      61,
+      65
+     ],
+     "level_match_gain": 0.9857,
+     "render_raw_peak": 1.133,
+     "body_bit_identical_before_ending": true,
+     "cmd": "fixer/sa3_float.py --dit medium --decoder same-l --prompt Feel-good acoustic pop for a telecom ad, ukulele and acoustic guitar, hand claps, 96 BPM, G major, catchy hook, final ending, last chord rings out --init-audio cutdown/out/v1/p2_s11/6s/raw/init.wav --inpaint-range 2.414875283446712,5.6656689342403626 --seconds 6.037176870748299 --seed 1003 --out cutdown/out/v1/p2_s11/6s/raw/seed1003_anchor.wav",
+     "metrics": {
+      "score": 69.4,
+      "parts": {
+       "decay": 1.0,
+       "on_beat": 0.0,
+       "dead_air": 0.98,
+       "peaks": 0.66
+      },
+      "weights": {
+       "decay": 0.4,
+       "on_beat": 0.25,
+       "dead_air": 0.2,
+       "peaks": 0.15
+      },
+      "ending_level_vs_body_db": 2.8,
+      "last200ms_vs_ending_peak_db": -90.8,
+      "trailing_near_silence_s": 1.04,
+      "last_onset_s": 2.681,
+      "last_onset_offset_from_beat_ms": 197.1,
+      "ending_peak_over_body_db": 2.7,
+      "hit": null,
+      "silent_ending_gate": false
+     },
+     "file": "cutdown/out/v1/p2_s11/6s/candidates/seed1003_anchor.wav",
+     "delivered": {
+      "lufs_in": -15.96,
+      "lufs": -16.07,
+      "dbtp": -1.15,
+      "gain_db": 0.07,
+      "limiter_max_gr_db": 2.19,
+      "limiter_pct_time_over_1db_gr": 1.16,
+      "spec_met": true
+     }
+    }
+   ]
+  }
+ ],
+ "total_wall_s": 126.8,
+ "render_wall_s": 113.7
+}

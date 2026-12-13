@@ -1,0 +1,61 @@
+{
+ "source": "audit/outputs/04_library_alt_mixes/p1_s33_t2a_120s.wav",
+ "prompt": "Upbeat corporate technology music, 124 BPM, C major, bright synths, piano, claps, clear intro, verse, chorus, and a real ending",
+ "source_seed": 33,
+ "duration": 120.0,
+ "model": "SA3 medium, MLX, float out",
+ "crossfade_ms": 20.0,
+ "regions": [
+  {
+   "index": 0,
+   "types": [
+    "hf_collapse"
+   ],
+   "frames": [
+    438,
+    441
+   ],
+   "start_s": 40.6814,
+   "end_s": 40.96,
+   "seed": 1033,
+   "level_match_gain": 0.9856,
+   "render_peak": 1.3568,
+   "cmd": "fixer/sa3_float.py --dit medium --decoder same-l --prompt Upbeat corporate technology music, 124 BPM, C major, bright synths, piano, claps, clear intro, verse, chorus, and a real ending --init-audio audit/outputs/04_library_alt_mixes/p1_s33_t2a_120s.wav --inpaint-range 40.681361,40.960000 --seconds 120 --seed 1033 --out fixer/runs/regen/04_library_alt_mixes__p1_s33_t2a_120s/regions/r0_render.wav"
+  },
+  {
+   "index": 1,
+   "types": [
+    "hf_collapse",
+    "smear"
+   ],
+   "frames": [
+    902,
+    907
+   ],
+   "start_s": 83.7776,
+   "end_s": 84.242,
+   "seed": 1034,
+   "level_match_gain": 0.995,
+   "render_peak": 1.3568,
+   "cmd": "fixer/sa3_float.py --dit medium --decoder same-l --prompt Upbeat corporate technology music, 124 BPM, C major, bright synths, piano, claps, clear intro, verse, chorus, and a real ending --init-audio audit/outputs/04_library_alt_mixes/p1_s33_t2a_120s.wav --inpaint-range 83.777596,84.241995 --seconds 120 --seed 1034 --out fixer/runs/regen/04_library_alt_mixes__p1_s33_t2a_120s/regions/r1_render.wav"
+  },
+  {
+   "index": 2,
+   "types": [
+    "hf_collapse"
+   ],
+   "frames": [
+    907,
+    910
+   ],
+   "start_s": 84.242,
+   "end_s": 84.5206,
+   "seed": 1035,
+   "level_match_gain": 0.9949,
+   "render_peak": 1.3568,
+   "cmd": "fixer/sa3_float.py --dit medium --decoder same-l --prompt Upbeat corporate technology music, 124 BPM, C major, bright synths, piano, claps, clear intro, verse, chorus, and a real ending --init-audio audit/outputs/04_library_alt_mixes/p1_s33_t2a_120s.wav --inpaint-range 84.241995,84.520635 --seconds 120 --seed 1035 --out fixer/runs/regen/04_library_alt_mixes__p1_s33_t2a_120s/regions/r2_render.wav"
+  }
+ ],
+ "listen_gain_db": -1.0,
+ "fixed_peak": 1.0
+}

@@ -1,0 +1,25 @@
+{
+  "brief": "08_podcast_intro_outro",
+  "mode": "t2a-intro",
+  "prompt": "Lo-fi indie, Rhodes electric piano, upright bass, brushed drums, 90 BPM, F major, warm and curious, short podcast intro with a clean ending",
+  "model": "stable-audio-3 medium (MLX runtime, post-trained ARC weights, stabilityai/stable-audio-3-optimized)",
+  "seed": 33,
+  "steps": 8,
+  "cfg": 1.0,
+  "duration": 15,
+  "init_audio": "",
+  "init_noise_level": null,
+  "inpaint_range": null,
+  "spec": {
+    "bpm": 90,
+    "key": "F major",
+    "lufs_target": -16
+  },
+  "note": "",
+  "gen_wall_s_reported": 4.11,
+  "peak_ram_reported": "3.96 GB",
+  "process_wall_s": 4.5,
+  "decoder_raw_peak": 1.122,
+  "decoder_raw_rms": 0.198,
+  "date": "2026-12-09 21:48"
+}

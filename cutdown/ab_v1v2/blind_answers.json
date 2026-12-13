@@ -1,0 +1,47 @@
+{
+ "0": {
+  "end": "two",
+  "ship": "both",
+  "note": "1 is more awkward but they both are an ending"
+ },
+ "1": {
+  "end": "one",
+  "ship": "one",
+  "note": ""
+ },
+ "2": {
+  "end": "same",
+  "ship": "both",
+  "note": ""
+ },
+ "3": {
+  "end": "two",
+  "ship": "two",
+  "note": "1 ending is awkward"
+ },
+ "4": {
+  "end": "same",
+  "ship": "both",
+  "note": ""
+ },
+ "5": {
+  "end": "same",
+  "ship": "both",
+  "note": ""
+ },
+ "6": {
+  "end": "same",
+  "ship": "both",
+  "note": ""
+ },
+ "7": {
+  "end": "one",
+  "ship": "one",
+  "note": "2nd ending is okay but a little awkward"
+ },
+ "8": {
+  "end": "same",
+  "ship": "both",
+  "note": ""
+ }
+}

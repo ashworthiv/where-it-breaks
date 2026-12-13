@@ -1,0 +1,19 @@
+{
+ "method": "sbr",
+ "offset_db": -9.0,
+ "regions": [
+  {
+   "start_s": 0.0,
+   "end_s": 15.0,
+   "target": -10.96,
+   "gap_before": 0.0,
+   "gap_after": 0.07,
+   "added_rms_db": -57.1
+  }
+ ],
+ "outside_region_max_abs_diff": 0.0,
+ "snip_s": [
+  0.0,
+  15.0
+ ]
+}

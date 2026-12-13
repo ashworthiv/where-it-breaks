@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Where it breaks: Stable Audio 3 through a working composer’s ears · Gabriel Kirshoff</title>
+<meta name="description" content="A working composer's field audit of Stable Audio 3: what broke on real client briefs, checked by meter and by ear, and two fixes: a bassoon LoRA and a Cutdown Machine.">
+<link rel="canonical" href="https://gabrielkirshoff.com/where-it-breaks/">
+<meta name="theme-color" content="#0b0b0c">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://gabrielkirshoff.com/where-it-breaks/">
+<meta property="og:title" content="Where it breaks: Stable Audio 3 through a working composer’s ears">
+<meta property="og:description" content="A field audit of Stable Audio 3 by a working composer, and two fixes, each judged blind by ear.">
+<meta property="og:image" content="https://gabrielkirshoff.com/og.jpg">
+<style>
+@font-face{font-family:"Instrument Sans";font-style:normal;font-weight:400 700;font-stretch:75% 100%;font-display:swap;src:url(/assets/instrument-sans.woff2) format("woff2")}
+:root{
+  --bg:#0b0b0c;--surface:#131315;--line:#2a2a2e;--text:#f3f1ec;--muted:#a9a6a0;--faint:#8a8780;--accent:#f0b44c;--on-accent:#141008;
+  --gutter:clamp(16px,5vw,64px);--max:1200px;--read:42rem;
+  --font:"Instrument Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:1.0625rem;line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-variant-numeric:tabular-nums}
+a{color:inherit;text-decoration-color:color-mix(in srgb,var(--accent) 70%,transparent);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+p{margin:0 0 1em}
+strong{font-weight:600}
+
+/* top bar: same as the home page */
+.top{display:flex;align-items:center;justify-content:space-between;padding-top:clamp(14px,2.5vw,28px);padding-bottom:clamp(14px,2.5vw,28px)}
+.mark{font-weight:700;font-stretch:80%;letter-spacing:.04em;text-decoration:none;font-size:1rem}
+.mark span{color:var(--accent)}
+.top nav ul{display:flex;gap:clamp(14px,3vw,32px);list-style:none;margin:0;padding:0;font-size:.9375rem}
+.top nav a{text-decoration:none;color:var(--muted);padding:6px 0}
+.top nav a:hover{color:var(--text)}
+
+/* opening */
+.hero{padding-top:clamp(24px,5vw,72px)}
+h1{font-size:clamp(3rem,10vw,7.25rem);font-weight:600;font-stretch:78%;line-height:.92;letter-spacing:-.02em;margin:0 0 .45em;text-wrap:balance}
+h1 .sub{display:block;font-size:clamp(1.375rem,3.2vw,2.375rem);font-weight:500;font-stretch:85%;line-height:1.1;letter-spacing:-.005em;color:var(--muted);margin-top:.35em;max-width:24ch}
+.role{font-size:clamp(1.125rem,2.4vw,1.625rem);line-height:1.3;margin:0 0 .7em;font-weight:500;max-width:34ch}
+.facts{color:var(--muted);margin:0;font-size:clamp(.9375rem,1.5vw,1.0625rem);max-width:60ch}
+.facts .dot{color:var(--accent);padding:0 .25em}
+.hero-listen{margin-top:clamp(36px,6vw,64px);display:grid;gap:clamp(20px,4vw,56px)}
+@media (min-width:900px){.hero-listen{grid-template-columns:1.4fr 1fr;align-items:end}}
+.hero-listen .say{margin:0;font-size:clamp(1.0625rem,1.6vw,1.1875rem);line-height:1.5;color:var(--muted);max-width:40ch}
+.hero-listen .say b{color:var(--text);font-weight:600}
+
+/* A/B player */
+.ab{border:1px solid var(--line);border-radius:10px;padding:clamp(14px,2vw,20px);background:var(--surface)}
+.ab-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 16px;margin-bottom:12px}
+.ab-title{font-weight:600;font-size:1rem;margin:0}
+.ab-now{color:var(--muted);font-size:.875rem;margin:0}
+.ab-now b{color:var(--accent);font-weight:600}
+.ab-row{display:flex;align-items:center;gap:clamp(8px,1.6vw,14px)}
+.btn{flex:none;width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--text);cursor:pointer;padding:0}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn svg{width:16px;height:16px}
+.btn .i-pause,.ab.playing .btn .i-play{display:none}
+.ab.playing .btn .i-pause{display:block}
+.ab.playing .btn{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.time{flex:none;font-size:.8125rem;color:var(--muted);min-width:4.5ch;text-align:right}
+.scrub{flex:1;min-width:0;height:44px;margin:0;background:transparent;-webkit-appearance:none;appearance:none;cursor:pointer;--p:0%}
+.scrub::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(to right,var(--accent) var(--p),#3a3a3f var(--p))}
+.scrub::-moz-range-track{height:4px;border-radius:2px;background:linear-gradient(to right,var(--accent) var(--p),#3a3a3f var(--p))}
+.scrub::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;margin-top:-5px;border-radius:50%;background:var(--text);border:0}
+.scrub::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--text);border:0}
+.scrub:focus-visible{outline-offset:0}
+.switch{flex:none;display:inline-grid;grid-template-columns:1fr 1fr;position:relative;border:1px solid var(--line);border-radius:999px;padding:3px;isolation:isolate}
+.switch::before{content:"";position:absolute;z-index:-1;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);border-radius:999px;background:var(--text);transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+.switch[data-side="b"]::before{transform:translateX(100%)}
+.switch button{font:inherit;font-weight:600;font-size:.875rem;min-width:44px;height:36px;border:0;border-radius:999px;background:none;color:var(--muted);cursor:pointer;padding:0 12px}
+.switch button[aria-pressed="true"]{color:var(--bg)}
+.ab-sides{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0 0;font-size:.875rem;color:var(--muted)}
+.ab-sides p{margin:0}
+.ab-sides b{color:var(--text);font-weight:600}
+@media (max-width:520px){.ab-row{flex-wrap:wrap}.scrub{order:5;flex-basis:100%}}
+.ab-note{font-size:.9375rem;color:var(--muted);margin:12px 0 0;max-width:var(--read)}
+.ab-note b{color:var(--text);font-weight:600}
+
+/* sections */
+section.block{padding-top:clamp(80px,12vw,152px)}
+h2{font-size:clamp(2rem,5.4vw,3.75rem);font-weight:600;font-stretch:80%;line-height:1;letter-spacing:-.015em;margin:0 0 .55em;max-width:18ch;text-wrap:balance}
+h3{font-size:1.1875rem;font-weight:600;line-height:1.3;margin:0 0 .4em}
+.lede{font-size:clamp(1.0625rem,1.8vw,1.3125rem);line-height:1.5;max-width:46ch;margin-bottom:1.2em}
+.prose{max-width:var(--read)}
+.prose p,.prose li{color:#dcd9d2}
+.prose ul{padding-left:1.1em;margin:0 0 1em}
+.prose li{margin:.35em 0}
+.split{display:grid;gap:clamp(28px,5vw,64px)}
+@media (min-width:980px){.split{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
+
+/* notebook entries: asked / meter / ear / verdict */
+.log{list-style:none;margin:clamp(28px,4vw,44px) 0 0;padding:0;border-top:1px solid var(--line)}
+.entry{display:grid;gap:14px 40px;padding:clamp(22px,3vw,32px) 0;border-bottom:1px solid var(--line)}
+@media (min-width:900px){.entry{grid-template-columns:15rem minmax(0,1fr)}}
+.entry-name h3{margin:0 0 .3em}
+.verdict{font-size:.875rem;font-weight:600;color:var(--muted);margin:0}
+.verdict.yes{color:var(--accent)}
+.facts-dl{display:grid;grid-template-columns:5.5rem minmax(0,1fr);gap:8px 18px;margin:0;max-width:var(--read)}
+.facts-dl dt{color:var(--faint);font-size:.875rem;padding-top:.15em}
+.facts-dl dd{margin:0;color:#dcd9d2}
+.entry .ab{margin-top:18px;max-width:var(--read)}
+.held{margin-top:clamp(28px,4vw,40px);max-width:var(--read);color:var(--muted)}
+.held b{color:var(--text);font-weight:600}
+
+/* tables */
+.tbl{width:100%;max-width:var(--read);border-collapse:collapse;margin:1.4em 0 1.6em;font-size:.9375rem}
+.tbl th{text-align:left;font-weight:500;color:var(--faint);padding:0 16px 10px 0;border-bottom:1px solid var(--line);vertical-align:bottom}
+.tbl td{padding:12px 16px 12px 0;border-bottom:1px solid var(--line);color:#dcd9d2}
+.tbl td:first-child{color:var(--text)}
+.tbl tr.total td{color:var(--text);font-weight:600}
+.tbl .hi{color:var(--accent)}
+
+.stack{display:grid;gap:18px}
+.next{list-style:none;margin:0;padding:0;border-top:1px solid var(--line);max-width:52rem}
+.next li{padding:clamp(18px,2.4vw,26px) 0;border-bottom:1px solid var(--line);color:#dcd9d2}
+.next li b{display:block;color:var(--text);font-weight:600;font-size:1.125rem;margin-bottom:.25em}
+.about p{max-width:var(--read);color:#dcd9d2}
+.links{display:flex;flex-wrap:wrap;gap:14px;margin-top:clamp(24px,3vw,32px)}
+.pill{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;border:1px solid var(--line);text-decoration:none;font-weight:500}
+.pill:hover{border-color:var(--accent);color:var(--accent)}
+.pill.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.pill.primary:hover{background:#f6c76f;color:var(--on-accent)}
+footer{padding:clamp(72px,10vw,128px) 0 40px;color:var(--faint);font-size:.875rem}
+</style>
+</head>
+<body>
+<header class="wrap top">
+  <a class="mark" href="/">G<span>K</span><span class="vh"> (Gabriel Kirshoff, home)</span></a>
+  <nav aria-label="Primary">
+    <ul>
+      <li><a href="/">Work</a></li>
+      <li><a href="https://github.com/ashworthiv/where-it-breaks" rel="noopener">Code</a></li>
+      <li><a href="/#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="wrap hero" aria-labelledby="title">
+    <h1 id="title">Where it breaks<span class="sub">Stable Audio 3 through a working composer’s ears</span></h1>
+    <p class="role">I ran ten real client-style briefs through Stable Audio 3, checked every result by meter and by ear, and built two fixes.</p>
+    <p class="facts">4 failures confirmed by both <span class="dot">·</span> Bassoon LoRA picked as more real 20–1, blind <span class="dot">·</span> Cutdown endings preferred over fades 6–0, blind</p>
+
+    <div class="hero-listen">
+      <div class="ab" data-ab>
+        <div class="ab-head">
+          <p class="ab-title">Same prompt, same seed</p>
+          <p class="ab-now" aria-live="polite">Playing <b data-now>A</b></p>
+        </div>
+        <div class="ab-row">
+          <button class="btn" type="button" data-play aria-label="Play">
+            <svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>
+            <svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor"/></svg>
+          </button>
+          <input class="scrub" type="range" min="0" max="1000" value="0" step="1" aria-label="Position" data-scrub>
+          <span class="time" data-time>0:00</span>
+          <div class="switch" data-side="a" role="group" aria-label="Compare">
+            <button type="button" aria-pressed="true" data-side-btn="a">A</button>
+            <button type="button" aria-pressed="false" data-side-btn="b">B</button>
+          </div>
+        </div>
+        <div class="ab-sides">
+          <p><b>A</b> Stable Audio 3</p>
+          <p><b>B</b> with my bassoon LoRA</p>
+        </div>
+        <audio preload="metadata" src="audio/bassoon-i4_s33-base.mp3" data-a></audio>
+        <audio preload="metadata" src="audio/bassoon-i4_s33-lora.mp3" data-b></audio>
+      </div>
+      <p class="say">Flip between A and B while it plays; it keeps your place. <b>Prompt:</b> solo bassoon, staccato, high register, forte, G major, playful. First 12 s, seed 33. In the blind test I picked B as the more real bassoon and the better fit to the prompt.</p>
+    </div>
+  </section>
+
+  <section class="wrap block" aria-labelledby="breaks">
+    <h2 id="breaks">Where it breaks</h2>
+    <div class="split">
+      <p class="lede">Musicians judge a model on deliverables: does the hit land on the logo, is it in the key I asked for, does the :15 actually end? SA3’s published evaluation is FAD and CLAP, which measure none of that. So I tested it the way my clients would.</p>
+      <div class="prose">
+        <p>I set ten anonymized briefs modeled on the kind of work I do: a :30 car spot, sonic logo, trailer build, library cue, cutdowns, loop bed, TV promo, podcast intro/outro, in-store track and a stem remix. I ran SA3 Medium (open weights, official MLX runtime on a MacBook Pro M1 Max, 8 steps, CFG 1, seeds 11/22/33) for 144 renders.</p>
+        <p>Each lead was measured first, then checked by ear. <strong>A failure counts only when both agree.</strong> Limits: Medium only, the metrics are heuristics, and I listened to 2–3 files per brief. Every listening result here comes from one listener, me, and the numbers are small.</p>
+      </div>
+    </div>
+
+    <ol class="log">
+      <li class="entry">
+        <div class="entry-name"><h3>:30 car spot</h3><p class="verdict yes">Confirmed</p></div>
+        <div>
+          <dl class="facts-dl">
+            <dt>Asked</dt><dd>One big hit on the logo at 0:28.</dd>
+            <dt>Meter</dt><dd>0 of 12 with a hit within ±250 ms. That includes 6 where I regenerated exactly 27.9–30 s and asked for “one huge final hit”.</dd>
+            <dt>Ear</dt><dd>Every version I auditioned resolved its final hit well before the logo frame.</dd>
+          </dl>
+          <div class="ab" data-ab>
+            <div class="ab-head"><p class="ab-title">0:20–0:30 of the spot; the logo is at 0:08 here</p><p class="ab-now" aria-live="polite">Playing <b data-now>A</b></p></div>
+            <div class="ab-row">
+              <button class="btn" type="button" data-play aria-label="Play"><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor"/></svg></button>
+              <input class="scrub" type="range" min="0" max="1000" value="0" step="1" aria-label="Position" data-scrub>
+              <span class="time" data-time>0:00</span>
+              <div class="switch" data-side="a" role="group" aria-label="Compare"><button type="button" aria-pressed="true" data-side-btn="a">A</button><button type="button" aria-pressed="false" data-side-btn="b">B</button></div>
+            </div>
+            <div class="ab-sides"><p><b>A</b> plain render</p><p><b>B</b> last 2 s regenerated: “one huge final hit”</p></div>
+            <audio preload="metadata" src="audio/audit-logo-hit-plain.mp3" data-a></audio>
+            <audio preload="metadata" src="audio/audit-logo-hit-inpainted.mp3" data-b></audio>
+          </div>
+          <p class="ab-note"><b>Listen for:</b> the final hit lands at 0:04 here (0:24 in the spot), four seconds early, and the track is nearly silent by the logo. B requested the hit at exactly that point and came back unchanged. <b>That is the failure.</b> Prompt: “Driving optimistic indie rock… ends on one big final hit.” Seed 11.</p>
+        </div>
+      </li>
+
+      <li class="entry">
+        <div class="entry-name"><h3>Trailer build</h3><p class="verdict yes">Confirmed: the button</p></div>
+        <dl class="facts-dl">
+          <dt>Asked</dt><dd>A hit at 0:38, then a button at 0:44.</dd>
+          <dt>Meter</dt><dd>The hit is on time: a strong onset within 175 ms of 0:38 in 6 of 6. The button is missing: no clear hit at 0:44 in 0 of 12.</dd>
+          <dt>Ear</dt><dd>No button at 0:44; the final stab arrives early.</dd>
+        </dl>
+      </li>
+
+      <li class="entry">
+        <div class="entry-name"><h3>Library cue</h3><p class="verdict yes">Confirmed</p></div>
+        <div>
+          <dl class="facts-dl">
+            <dt>Asked</dt><dd>C major.</dd>
+            <dt>Meter</dt><dd>0 of 6 in C. The key meter split G ×4, D ×2 (keys that share all but one note).</dd>
+            <dt>Ear</dt><dd>I auditioned two: one the meter read as D, one as G. Both are in D major; neither is in C.</dd>
+          </dl>
+          <div class="ab" data-ab>
+            <div class="ab-head"><p class="ab-title">First 15 s of a 2:00 render, asked for C major</p></div>
+            <div class="ab-row">
+              <button class="btn" type="button" data-play aria-label="Play"><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor"/></svg></button>
+              <input class="scrub" type="range" min="0" max="1000" value="0" step="1" aria-label="Position" data-scrub>
+              <span class="time" data-time>0:00</span>
+            </div>
+            <audio preload="metadata" src="audio/audit-key-c-major.mp3" data-a></audio>
+          </div>
+          <p class="ab-note"><b>Listen for:</b> home is D, not C. Prompt: “Upbeat corporate technology music, 124 BPM, C major…” Seed 11.</p>
+        </div>
+      </li>
+
+      <li class="entry">
+        <div class="entry-name"><h3>Stem remix</h3><p class="verdict yes">Confirmed</p></div>
+        <dl class="facts-dl">
+          <dt>Asked</dt><dd>Keep my stem and add an arrangement around it.</dd>
+          <dt>Meter</dt><dd>At noise 0.5 the stem survives (chroma correlation 0.97–0.98); at 0.8 it’s gone (0.07–0.23).</dd>
+          <dt>Ear</dt><dd>At 0.5 there is no new arrangement; at 0.8 there is, but the stem is lost. Neither setting delivered both.</dd>
+        </dl>
+      </li>
+    </ol>
+    <p class="held"><b>What held up:</b> tempo was within 3% in 57 of 75 renders, the key was exact in 61 of 78, and an outro generated by continuing an intro joined smoothly by ear.</p>
+  </section>
+
+  <section class="wrap block" aria-labelledby="lora">
+    <h2 id="lora">Fix one: a bassoon LoRA</h2>
+    <div class="split">
+      <div class="prose">
+        <p class="lede">Bassoon is rare, so the base model should be weak on it, and I own the recording outright.</p>
+        <p>The data is an existing recording of mine: 10.6 minutes of solo bassoon, public-domain repertoire, in a concert hall. I sliced it at phrase gaps into 39 clips, cut 5 bad takes, and kept <strong>34 clips, 8.6 minutes</strong>. Captions were drafted from measurements, then I reviewed each one against a fixed vocabulary, for example “solo bassoon, legato phrase, low register, mezzo-piano, D minor, rubato, mysterious, stereo pair, concert hall”.</p>
+        <p>Training used Stability’s documented defaults: dora-rows adapter, rank 16, LR 1e-4, 1,000 steps, with the conditioner not adapted. I trained it locally with MLX: <strong>32.6 minutes, $0</strong>, and the recordings never left the laptop. One catch: the trainer’s default pads every clip to about 380 seconds. Fitting the crop to the clips took a training step from about 23 seconds to under 2, more than 10× faster. This is one run at the defaults; I haven’t swept rank, learning rate or data size yet.</p>
+        <p>Before rendering anything I wrote down the pass criteria. Then I ran a blind A/B against base SA3: same prompt, seed and settings, matched loudness, sides shuffled.</p>
+      </div>
+      <div>
+        <table class="tbl">
+          <thead><tr><th>Prompts</th><th>More like a real bassoon<br>LoRA–base–tie</th><th>Fits the prompt<br>LoRA–base–tie</th></tr></thead>
+          <tbody>
+            <tr><td>In the training style (12)</td><td>11–0–1</td><td>9–0–3</td></tr>
+            <tr><td>Held out (12)</td><td>9–1–2</td><td>9–1–2</td></tr>
+            <tr class="total"><td>All (24)</td><td class="hi">20–1–3</td><td class="hi">18–1–5</td></tr>
+          </tbody>
+        </table>
+        <div class="prose">
+          <p><strong>No memorization.</strong> The closest any LoRA render came to a training clip was 0.688, against 0.712 for base SA3. The flag threshold is 0.83, and the check catches 35 of 36 planted test copies.</p>
+          <p><strong>The limit: the hall is baked in.</strong> Every render, base and LoRA, carried the hall’s reverb, even with a prompt asking for a close-miked dry room. Base SA3 gave a dry room on 1 of 2 seeds; the LoRA kept the hall at every strength and step range I tried. That’s a data problem, not a knob: all 34 clips share one room. The held-out wins mean “not worse than base”, not “follows new room words”. Also, the one listener is the performer.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="split" style="margin-top:clamp(28px,4vw,48px)">
+      <div class="stack">
+        <div class="ab" data-ab>
+          <div class="ab-head"><p class="ab-title">The training data: my recording, 10 s</p></div>
+          <div class="ab-row">
+            <button class="btn" type="button" data-play aria-label="Play"><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor"/></svg></button>
+            <input class="scrub" type="range" min="0" max="1000" value="0" step="1" aria-label="Position" data-scrub>
+            <span class="time" data-time>0:00</span>
+          </div>
+          <audio preload="metadata" src="audio/bassoon-training-reference.mp3" data-a></audio>
+        </div>
+        <p class="ab-note">1:00–1:10 of the 10.6-minute file, matched to the renders at −23 LUFS.</p>
+      </div>
+      <div class="stack">
+        <div class="ab" data-ab>
+          <div class="ab-head"><p class="ab-title">Held out: a genre the data never had</p><p class="ab-now" aria-live="polite">Playing <b data-now>A</b></p></div>
+          <div class="ab-row">
+            <button class="btn" type="button" data-play aria-label="Play"><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor"/></svg></button>
+            <input class="scrub" type="range" min="0" max="1000" value="0" step="1" aria-label="Position" data-scrub>
+            <span class="time" data-time>0:00</span>
+            <div class="switch" data-side="a" role="group" aria-label="Compare"><button type="button" aria-pressed="true" data-side-btn="a">A</button><button type="button" aria-pressed="false" data-side-btn="b">B</button></div>
+          </div>
+          <div class="ab-sides"><p><b>A</b> Stable Audio 3</p><p><b>B</b> with the LoRA</p></div>
+          <audio preload="metadata" src="audio/bassoon-h4_s33-base.mp3" data-a></audio>
+          <audio preload="metadata" src="audio/bassoon-h4_s33-lora.mp3" data-b></audio>
+        </div>
+        <p class="ab-note">“Lo-fi hip hop beat with a solo bassoon lead, dusty drums, warm bass, 84 BPM, D minor.” 20 s, seed 33, LoRA at step 1,000, strength 1.0, both at −23 LUFS. Blind, I picked B on both questions. The pair at the top of the page uses a prompt in the training style (seed 33).</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap block" aria-labelledby="cutdown">
+    <h2 id="cutdown">Fix two: the Cutdown Machine</h2>
+    <div class="split">
+      <div class="prose">
+        <p class="lede">A :60 is approved, and traffic needs a :30, :15 and :06 by tomorrow, each a real ending of the same song.</p>
+        <p>Rendering a fresh :30 gives you measurably different music, and the quick edit is a fade. The Cutdown Machine finds the beats and downbeats, plans the cut on whole bars and splices with short crossfades. Then it uses SA3 inpainting to rewrite only the last few seconds as an ending, picking the best of four candidates, and matches loudness with a true-peak limiter. It runs locally, at $0.</p>
+        <ul>
+          <li>Lengths are exact to the sample; loudness is within 0.1 LU of the source; true peak is at or under −1 dBTP.</li>
+          <li>Everything outside the new ending is bit-identical to the source, apart from the crossfades.</li>
+          <li>Asked for a final hit at 0:28, all four candidates put a strong onset within 3–9 ms of it. That shows timing only; whether it reads as a button is unjudged.</li>
+        </ul>
+      </div>
+      <div>
+        <table class="tbl">
+          <thead><tr><th>Blind A/B, 10 pairs</th><th>Machine</th><th>Fade</th><th>Tie / neither</th></tr></thead>
+          <tbody>
+            <tr><td>Which ends like a real ending?</td><td class="hi">6</td><td>0</td><td>4 same</td></tr>
+            <tr><td>Would you deliver it as-is?</td><td class="hi">8/10</td><td>4/10</td><td>2 neither</td></tr>
+          </tbody>
+        </table>
+        <div class="stack">
+          <div class="ab" data-ab>
+            <div class="ab-head"><p class="ab-title">:60 cut to :15</p><p class="ab-now" aria-live="polite">Playing <b data-now>A</b></p></div>
+            <div class="ab-row">
+              <button class="btn" type="button" data-play aria-label="Play"><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor"/></svg></button>
+              <input class="scrub" type="range" min="0" max="1000" value="0" step="1" aria-label="Position" data-scrub>
+              <span class="time" data-time>0:00</span>
+              <div class="switch" data-side="a" role="group" aria-label="Compare"><button type="button" aria-pressed="true" data-side-btn="a">A</button><button type="button" aria-pressed="false" data-side-btn="b">B</button></div>
+            </div>
+            <div class="ab-sides"><p><b>A</b> one-bar fade-out</p><p><b>B</b> Cutdown Machine</p></div>
+            <audio preload="metadata" src="audio/cutdown-p1s11-15-fade.mp3" data-a></audio>
+            <audio preload="metadata" src="audio/cutdown-p1s11-15-machine.mp3" data-b></audio>
+          </div>
+          <p class="ab-note">Same body in both; from 9.9 s, B’s ending is SA3-inpainted (seed 1001). Same loudness. <b>Listen to the last five seconds.</b> Blind, I picked B and would deliver only B.</p>
+          <div class="ab" data-ab>
+            <div class="ab-head"><p class="ab-title">:60 cut to :30</p><p class="ab-now" aria-live="polite">Playing <b data-now>A</b></p></div>
+            <div class="ab-row">
+              <button class="btn" type="button" data-play aria-label="Play"><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor"/></svg></button>
+              <input class="scrub" type="range" min="0" max="1000" value="0" step="1" aria-label="Position" data-scrub>
+              <span class="time" data-time>0:00</span>
+              <div class="switch" data-side="a" role="group" aria-label="Compare"><button type="button" aria-pressed="true" data-side-btn="a">A</button><button type="button" aria-pressed="false" data-side-btn="b">B</button></div>
+            </div>
+            <div class="ab-sides"><p><b>A</b> one-bar fade-out</p><p><b>B</b> Cutdown Machine</p></div>
+            <audio preload="metadata" src="audio/cutdown-p2s11-30-fade.mp3" data-a></audio>
+            <audio preload="metadata" src="audio/cutdown-p2s11-30-machine.mp3" data-b></audio>
+          </div>
+          <p class="ab-note">Telecom-ad pop, ukulele and acoustic guitar. From 24.3 s, B’s ending is inpainted (seed 1000). Blind, I picked B and would deliver only B.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap block" aria-labelledby="overruled">
+    <h2 id="overruled">Where my ear overruled the meter</h2>
+    <p class="lede">These are the leads I measured and then threw out or scaled back after listening. They’re here because a metric isn’t a defect until an ear can hear it, it beats a human baseline, and the fix sounds better.</p>
+    <ol class="log">
+      <li class="entry">
+        <div class="entry-name"><h3>Top-end “dropouts”</h3><p class="verdict">Retracted</p></div>
+        <dl class="facts-dl">
+          <dt>Meter</dt><dd>My detector flagged about half of SA3’s renders. Commercial human-made records flagged about as often.</dd>
+          <dt>Ear</dt><dd>My first listening test was poorly designed, with no instructions or practice trials, so I rebuilt it as a blind ABX. I heard planted dropouts 5/5 and told flagged spots from filled-in versions 12/16, but preferred the “fixed” version 0/16. The detector was flagging the groove: the gaps between hi-hat hits.</dd>
+        </dl>
+      </li>
+      <li class="entry">
+        <div class="entry-name"><h3>Loop seams</h3><p class="verdict">Dropped</p></div>
+        <dl class="facts-dl">
+          <dt>Meter</dt><dd>All six loop beds failed my seam metric.</dd>
+          <dt>Ear</dt><dd>No audible click or discontinuity at the loop point.</dd>
+        </dl>
+      </li>
+      <li class="entry">
+        <div class="entry-name"><h3>3-second sonic logo</h3><p class="verdict">Dropped</p></div>
+        <dl class="facts-dl">
+          <dt>Meter</dt><dd>Signal ends at 1.7 s (−40 dB threshold).</dd>
+          <dt>Ear</dt><dd>A natural decay, audible to about 2 s, which is what the brief called for.</dd>
+        </dl>
+      </li>
+      <li class="entry">
+        <div class="entry-name"><h3>Clipping on export</h3><p class="verdict">Scaled back</p></div>
+        <dl class="facts-dl">
+          <dt>Meter</dt><dd>The Mac runtime’s WAV writer clamps peaks to full scale on 94 of 144 renders. This is a known issue upstream (<a href="https://github.com/Stability-AI/stable-audio-3/issues/78" rel="noopener">#78</a>); I measured it independently.</dd>
+          <dt>Ear</dt><dd>14/30 in a blind ABX at matched gain: chance level. The issue is lost headroom, not audible damage.</dd>
+        </dl>
+      </li>
+      <li class="entry">
+        <div class="entry-name"><h3>Cutdown, second version</h3><p class="verdict">Draw</p></div>
+        <dl class="facts-dl">
+          <dt>Meter</dt><dd>Both rejected :06 endings now hit within 15 ms of the downbeat, found by a better beat tracker.</dd>
+          <dt>Ear</dt><dd>Blind against the first version: 2–2, with 5 the same. It fixed both :06 endings I had rejected and made two other cuts worse. Next, I’d give the editor the best ending from each version and let them choose.</dd>
+        </dl>
+      </li>
+    </ol>
+  </section>
+
+  <section class="wrap block" aria-labelledby="next">
+    <h2 id="next">What I’d do next at Stability</h2>
+    <ul class="next">
+      <li><b>Hits on the frame</b>Landing a hit at a timestamp is everyday sync work, and 0 of 12 landed. Inpainting already takes timestamps; I’d make hit times a real control.</li>
+      <li><b>Room as its own control</b>My LoRA shows instrument and room fuse when the data has one room. Recording the same player in two rooms, each captioned, is a cheap recipe for artist LoRAs.</li>
+      <li><b>A training fix, and evidence for a known issue</b>The trainer’s documented default crop for Medium is about 380 s, so it pads short clips about 19×. Fitting the crop made my small-dataset LoRA train more than 10× faster. Separately, the Mac runtime’s WAV writer clamps the 65% of renders that peak over full scale. That is already reported upstream (<a href="https://github.com/Stability-AI/stable-audio-3/issues/78" rel="noopener">#78</a>, with a limiter in review); my 144 measured renders and a blind ABX at matched gain add evidence for it.</li>
+      <li><b>Evals musicians recognize</b>Endings, key, hit timing and cutdowns, next to FAD and CLAP, with a blind ear check before anything is called a defect.</li>
+    </ul>
+  </section>
+
+  <section class="wrap block about" aria-labelledby="about">
+    <h2 id="about">About this work</h2>
+    <p>I’m a commercial composer, producer and audio post engineer: 1,200 BMI-registered works in 2,700+ TV programs, a former staff composer at a jingle house, and a 2025 Mark Award winner for the New York Lottery’s “Sounds Grande”. I studied bassoon performance at NYU, play eight instruments, and I use generative audio every day. On “Sounds Grande” I generated the horn line, then stem-split it and cleaned it up in the mix.</p>
+    <p>I wrote the code with AI coding agents (Claude Code) as pair programmers. I designed the tools and the experiments, ran and listened to every test, and made every musical, data and training call; I can walk through any of it. Every clip here is either SA3 output or my own bassoon recording. The code, metrics, logs and blind-test answer files are public. I also build audio tools outside this project: <a href="https://github.com/ashworthiv/WaveBrake" rel="noopener">WaveBrake</a>, an open-source macOS audio player in Rust, notarized by Apple and used by several TV and film composers.</p>
+    <div class="links">
+      <a class="pill primary" href="/#contact">Get in touch</a>
+      <a class="pill" href="https://github.com/ashworthiv/where-it-breaks" rel="noopener">Code and logs on GitHub</a>
+      <a class="pill" href="https://www.linkedin.com/in/gabriel-kirshoff-a83b14b5" rel="noopener">LinkedIn</a>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">© 2026 Gabriel Kirshoff</footer>
+
+<script>
+(function(){
+  "use strict";
+  var all=[];
+  function fmt(s){if(!isFinite(s))s=0;var m=Math.floor(s/60),r=Math.floor(s%60);return m+":"+(r<10?"0":"")+r}
+  [].forEach.call(document.querySelectorAll("[data-ab]"),function(box){
+    var a=box.querySelector("audio[data-a]"),b=box.querySelector("audio[data-b]");
+    var play=box.querySelector("[data-play]"),scrub=box.querySelector("[data-scrub]"),time=box.querySelector("[data-time]");
+    var sw=box.querySelector(".switch"),now=box.querySelector("[data-now]");
+    var cur=a,dragging=false;
+    var p={box:box,stop:function(){cur.pause();}};all.push(p);
+    function sync(){var d=cur.duration||0,t=cur.currentTime||0;if(!dragging){scrub.value=d?Math.round(t/d*1000):0;}scrub.style.setProperty("--p",(d?t/d*100:0)+"%");time.textContent=fmt(t);}
+    function state(on){box.classList.toggle("playing",on);play.setAttribute("aria-label",on?"Pause":"Play");}
+    [a,b].forEach(function(el){if(!el)return;
+      el.addEventListener("timeupdate",function(){if(el===cur)sync();});
+      el.addEventListener("ended",function(){if(el===cur){state(false);}});
+      el.addEventListener("loadedmetadata",function(){if(el===cur)sync();});
+    });
+    play.addEventListener("click",function(){
+      if(cur.paused){all.forEach(function(o){if(o!==p)o.stop();});if(cur.ended)cur.currentTime=0;cur.play().then(function(){state(true)}).catch(function(){state(false)});}
+      else{cur.pause();state(false);}
+    });
+    [a,b].forEach(function(el){if(el)el.addEventListener("pause",function(){if(el===cur&&!switching)state(false);});});
+    var switching=false;
+    scrub.addEventListener("input",function(){dragging=true;var d=cur.duration||0;if(d){cur.currentTime=scrub.value/1000*d;}sync();});
+    scrub.addEventListener("change",function(){dragging=false;});
+    if(sw&&b){
+      [].forEach.call(sw.querySelectorAll("[data-side-btn]"),function(btn){
+        btn.addEventListener("click",function(){
+          var side=btn.getAttribute("data-side-btn"),next=side==="b"?b:a;if(next===cur)return;
+          var t=cur.currentTime,wasPlaying=!cur.paused;switching=true;cur.pause();
+          try{next.currentTime=Math.min(t,(next.duration||t))}catch(e){}
+          cur=next;sw.setAttribute("data-side",side);
+          [].forEach.call(sw.querySelectorAll("[data-side-btn]"),function(x){x.setAttribute("aria-pressed",String(x===btn));});
+          if(now)now.textContent=side.toUpperCase();
+          if(wasPlaying){cur.play().then(function(){state(true)}).catch(function(){state(false)});}
+          switching=false;sync();
+        });
+      });
+    }
+  });
+})();
+</script>
+</body>
+</html>

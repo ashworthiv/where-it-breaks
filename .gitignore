@@ -1,0 +1,10 @@
+*.wav
+*.npy
+*.safetensors
+*.zip
+__pycache__/
+.venv/
+vendor/
+data/raw/
+data/clips/
+data/latents/

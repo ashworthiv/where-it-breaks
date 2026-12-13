@@ -1,0 +1,93 @@
+{
+ "source": "audit/outputs/05_cutdowns_60_30_15_06/p2_s11_t2a_60s.wav",
+ "prompt": "Feel-good acoustic pop for a telecom ad, ukulele and acoustic guitar, hand claps, 96 BPM, G major, catchy hook",
+ "source_seed": 11,
+ "duration": 60.0,
+ "model": "SA3 medium, MLX, float out",
+ "crossfade_ms": 20.0,
+ "regions": [
+  {
+   "index": 0,
+   "types": [
+    "hf_collapse"
+   ],
+   "frames": [
+    249,
+    253
+   ],
+   "start_s": 23.1271,
+   "end_s": 23.4986,
+   "seed": 1012,
+   "level_match_gain": 0.9927,
+   "render_peak": 1.1499,
+   "cmd": "fixer/sa3_float.py --dit medium --decoder same-l --prompt Feel-good acoustic pop for a telecom ad, ukulele and acoustic guitar, hand claps, 96 BPM, G major, catchy hook --init-audio audit/outputs/05_cutdowns_60_30_15_06/p2_s11_t2a_60s.wav --inpaint-range 23.127075,23.498594 --seconds 60 --seed 1012 --out fixer/runs/regen_bo4/05_cutdowns_60_30_15_06__p2_s11_t2a_60s/regions/r0_cand1.wav",
+   "candidates": 4,
+   "hf_gap_to_context_db": {
+    "before": 5.92,
+    "chosen": 5.5,
+    "all": [
+     5.5,
+     6.24,
+     7.38,
+     7.74
+    ]
+   }
+  },
+  {
+   "index": 1,
+   "types": [
+    "hf_collapse"
+   ],
+   "frames": [
+    272,
+    276
+   ],
+   "start_s": 25.2633,
+   "end_s": 25.6348,
+   "seed": 1113,
+   "level_match_gain": 0.9921,
+   "render_peak": 1.1499,
+   "cmd": "fixer/sa3_float.py --dit medium --decoder same-l --prompt Feel-good acoustic pop for a telecom ad, ukulele and acoustic guitar, hand claps, 96 BPM, G major, catchy hook --init-audio audit/outputs/05_cutdowns_60_30_15_06/p2_s11_t2a_60s.wav --inpaint-range 25.263311,25.634830 --seconds 60 --seed 1113 --out fixer/runs/regen_bo4/05_cutdowns_60_30_15_06__p2_s11_t2a_60s/regions/r1_cand2.wav",
+   "candidates": 4,
+   "hf_gap_to_context_db": {
+    "before": 8.94,
+    "chosen": 1.93,
+    "all": [
+     1.93,
+     3.65,
+     4.39,
+     8.94
+    ]
+   }
+  },
+  {
+   "index": 2,
+   "types": [
+    "hf_collapse"
+   ],
+   "frames": [
+    393,
+    397
+   ],
+   "start_s": 36.5018,
+   "end_s": 36.8733,
+   "seed": 1212,
+   "level_match_gain": 0.9899,
+   "render_peak": 1.1499,
+   "cmd": "fixer/sa3_float.py --dit medium --decoder same-l --prompt Feel-good acoustic pop for a telecom ad, ukulele and acoustic guitar, hand claps, 96 BPM, G major, catchy hook --init-audio audit/outputs/05_cutdowns_60_30_15_06/p2_s11_t2a_60s.wav --inpaint-range 36.501769,36.873288 --seconds 60 --seed 1212 --out fixer/runs/regen_bo4/05_cutdowns_60_30_15_06__p2_s11_t2a_60s/regions/r2_cand1.wav",
+   "candidates": 4,
+   "hf_gap_to_context_db": {
+    "before": 18.56,
+    "chosen": 15.65,
+    "all": [
+     15.65,
+     16.88,
+     16.97,
+     18.95
+    ]
+   }
+  }
+ ],
+ "listen_gain_db": -1.0,
+ "fixed_peak": 1.0
+}

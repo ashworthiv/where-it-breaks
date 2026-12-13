@@ -1,0 +1,46 @@
+{
+ "source": "audit/outputs/04_library_alt_mixes/p1_s33_t2a_120s.wav",
+ "bpm_used": 124,
+ "beat_bpm_tracked": 123.0,
+ "events": [
+  {
+   "event": 0,
+   "start_s": 33.994,
+   "frames": 1,
+   "donor_bars": -3,
+   "gain": 1.021
+  },
+  {
+   "event": 1,
+   "start_s": 35.944,
+   "frames": 1,
+   "donor_bars": 1,
+   "gain": 0.907
+  },
+  {
+   "event": 2,
+   "start_s": 84.056,
+   "frames": 1,
+   "donor_bars": -1,
+   "gain": 1.438
+  },
+  {
+   "event": 3,
+   "start_s": 89.165,
+   "frames": 1,
+   "donor_bars": 1,
+   "gain": 1.057
+  },
+  {
+   "event": 4,
+   "start_s": 92.787,
+   "frames": 1,
+   "donor_bars": 4,
+   "gain": 0.783
+  }
+ ],
+ "v1_before": 24,
+ "v1_after": 18,
+ "v2_before": 5,
+ "v2_after": 0
+}

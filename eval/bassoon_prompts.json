@@ -1,0 +1,40 @@
+{
+  "_about": "Fixed eval set for the bassoon LoRA (bsn_mlx_r16_1k and later runs). Never edit a prompt once a run has used it; add new ones with a new id. Training data: 34 clips, all 'solo bassoon ... rubato ... stereo pair, concert hall', mood mostly mysterious, no BPM, no dry room, no other instruments.",
+  "version": 1,
+  "settings": {"dit": "medium", "decoder": "same-l", "seconds": 20, "steps": 8, "cfg": 1.0, "lora_strength": 1.0},
+  "seeds": [11, 22, 33],
+  "selection_seeds": [44, 55],
+  "confirm_seeds": [66, 77, 88],
+  "_seeds": "seeds = the pre-registered blind A/B (base vs LoRA). selection_seeds = ONLY for the checkpoint picker (--compare-steps), LoRA renders only, so choosing a checkpoint never touches the test seeds. confirm_seeds = fresh pairs for a second A/B if the picker chooses a different checkpoint (new clips, so the base side can't be recognised from the first test).",
+  "prompts": [
+    {"id": "i1", "group": "in_distribution",
+     "prompt": "solo bassoon, legato phrase, mid register, mezzo-piano, D minor, rubato, mysterious, stereo pair, concert hall",
+     "tests": "the most typical training caption shape (same as trainer demo 0); every field seen in training"},
+    {"id": "i2", "group": "in_distribution",
+     "prompt": "solo bassoon, legato phrase, low register, mezzo-piano, D minor, rubato, mysterious, stereo pair, concert hall",
+     "verbatim_caption_of": "bassoon4Lora_003",
+     "tests": "VERBATIM training caption: the most likely prompt to make the LoRA replay a training clip (memorization probe)"},
+    {"id": "i3", "group": "in_distribution",
+     "prompt": "solo bassoon, tongued runs, full range, mezzo-forte, modal, rubato, mysterious, stereo pair, concert hall",
+     "tests": "fast articulation, seen in training (clips 005/015/017) in a slightly different combination"},
+    {"id": "i4", "group": "in_distribution",
+     "prompt": "solo bassoon, staccato, high register, forte, G major, rubato, playful, stereo pair, concert hall",
+     "tests": "playful staccato (seen, clips 034-037); G major is a vocabulary key not in the data (same as trainer demo 1)"},
+    {"id": "h1", "group": "held_out",
+     "prompt": "solo bassoon, legato phrase, mid register, mezzo-piano, D minor, rubato, mysterious, close-miked, dry room",
+     "tests": "ONLY the room changes (dry close-miked, never in the data). Does the LoRA still obey the room term, or always return the hall?"},
+    {"id": "h2", "group": "held_out",
+     "prompt": "solo bassoon, staccato, mid register, mezzo-forte, G major, 120 BPM, comic, stereo pair, concert hall",
+     "tests": "fixed tempo + a mood not in the data (all training clips are rubato). Is there a steady 120 BPM pulse?"},
+    {"id": "h3", "group": "held_out",
+     "prompt": "bassoon melody over soft strings, legato phrase, mid register, mezzo-piano, F major, 80 BPM, warm, concert hall",
+     "tests": "ensemble: are the strings still there, or does the LoRA strip the arrangement down to solo bassoon?"},
+    {"id": "h4", "group": "held_out",
+     "prompt": "lo-fi hip hop beat with a solo bassoon lead, dusty drums, warm bass, 84 BPM, D minor",
+     "tests": "far out of distribution (genre, drums, bass). Does the LoRA keep the beat, and does the bassoon lead sound better or worse than base?"}
+  ],
+  "practice": [
+    {"id": "i1", "seed": 99, "why": "practice pair 1 (not scored, never revealed)"},
+    {"id": "h2", "seed": 99, "why": "practice pair 2 (not scored, never revealed)"}
+  ]
+}

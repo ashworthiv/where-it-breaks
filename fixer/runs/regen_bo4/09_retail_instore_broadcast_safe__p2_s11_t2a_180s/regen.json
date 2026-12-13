@@ -1,0 +1,95 @@
+{
+ "source": "audit/outputs/09_retail_instore_broadcast_safe/p2_s11_t2a_180s.wav",
+ "prompt": "Instrumental nu disco for a clothing store, groovy bassline, guitar licks, 115 BPM, A minor, upbeat, clean ending",
+ "source_seed": 11,
+ "duration": 180.0,
+ "model": "SA3 medium, MLX, float out",
+ "crossfade_ms": 20.0,
+ "regions": [
+  {
+   "index": 0,
+   "types": [
+    "hf_collapse"
+   ],
+   "frames": [
+    857,
+    860
+   ],
+   "start_s": 79.598,
+   "end_s": 79.8766,
+   "seed": 1014,
+   "level_match_gain": 0.9879,
+   "render_peak": 1.6801,
+   "cmd": "fixer/sa3_float.py --dit medium --decoder same-l --prompt Instrumental nu disco for a clothing store, groovy bassline, guitar licks, 115 BPM, A minor, upbeat, clean ending --init-audio audit/outputs/09_retail_instore_broadcast_safe/p2_s11_t2a_180s.wav --inpaint-range 79.598005,79.876644 --seconds 180 --seed 1014 --out fixer/runs/regen_bo4/09_retail_instore_broadcast_safe__p2_s11_t2a_180s/regions/r0_cand3.wav",
+   "candidates": 4,
+   "hf_gap_to_context_db": {
+    "before": 7.7,
+    "chosen": 7.04,
+    "all": [
+     7.04,
+     8.4,
+     8.93,
+     9.54
+    ]
+   }
+  },
+  {
+   "index": 1,
+   "types": [
+    "hf_collapse",
+    "smear"
+   ],
+   "frames": [
+    947,
+    951
+   ],
+   "start_s": 87.9572,
+   "end_s": 88.3287,
+   "seed": 1114,
+   "level_match_gain": 0.9926,
+   "render_peak": 1.6801,
+   "cmd": "fixer/sa3_float.py --dit medium --decoder same-l --prompt Instrumental nu disco for a clothing store, groovy bassline, guitar licks, 115 BPM, A minor, upbeat, clean ending --init-audio audit/outputs/09_retail_instore_broadcast_safe/p2_s11_t2a_180s.wav --inpaint-range 87.957188,88.328707 --seconds 180 --seed 1114 --out fixer/runs/regen_bo4/09_retail_instore_broadcast_safe__p2_s11_t2a_180s/regions/r1_cand3.wav",
+   "candidates": 4,
+   "hf_gap_to_context_db": {
+    "before": 0.85,
+    "chosen": 0.81,
+    "all": [
+     0.81,
+     2.12,
+     2.17,
+     2.93
+    ]
+   }
+  },
+  {
+   "index": 2,
+   "types": [
+    "hf_collapse",
+    "smear"
+   ],
+   "frames": [
+    1045,
+    1049
+   ],
+   "start_s": 97.0594,
+   "end_s": 97.4309,
+   "seed": 1211,
+   "level_match_gain": 0.99,
+   "render_peak": 1.6801,
+   "cmd": "fixer/sa3_float.py --dit medium --decoder same-l --prompt Instrumental nu disco for a clothing store, groovy bassline, guitar licks, 115 BPM, A minor, upbeat, clean ending --init-audio audit/outputs/09_retail_instore_broadcast_safe/p2_s11_t2a_180s.wav --inpaint-range 97.059410,97.430930 --seconds 180 --seed 1211 --out fixer/runs/regen_bo4/09_retail_instore_broadcast_safe__p2_s11_t2a_180s/regions/r2_cand0.wav",
+   "candidates": 4,
+   "hf_gap_to_context_db": {
+    "before": 3.7,
+    "chosen": 1.76,
+    "all": [
+     1.76,
+     2.78,
+     3.22,
+     4.39
+    ]
+   }
+  }
+ ],
+ "listen_gain_db": -3.69,
+ "fixed_peak": 1.3626
+}

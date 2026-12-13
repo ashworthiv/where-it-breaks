@@ -1,0 +1,85 @@
+{
+ "source": "audit/outputs/09_retail_instore_broadcast_safe/p2_s11_t2a_180s.wav",
+ "regions": [
+  {
+   "index": 0,
+   "types": [
+    "hf_collapse"
+   ],
+   "start_s": 79.598,
+   "end_s": 79.8766,
+   "before": {
+    "hf_ratio_dev_db": -27.22,
+    "still_flagged": [
+     "hf_collapse"
+    ]
+   },
+   "after": {
+    "hf_ratio_dev_db": -26.55,
+    "still_flagged": [
+     "hf_collapse"
+    ]
+   },
+   "seam_in": 9.2,
+   "seam_out": 7.9,
+   "seam_in_orig": 7.4,
+   "seam_out_orig": 5.2
+  },
+  {
+   "index": 1,
+   "types": [
+    "hf_collapse",
+    "smear"
+   ],
+   "start_s": 87.9572,
+   "end_s": 88.3287,
+   "before": {
+    "hf_ratio_dev_db": -24.93,
+    "still_flagged": [
+     "hf_collapse",
+     "smear"
+    ]
+   },
+   "after": {
+    "hf_ratio_dev_db": -25.66,
+    "still_flagged": [
+     "hf_collapse",
+     "smear"
+    ]
+   },
+   "seam_in": 6.0,
+   "seam_out": 10.8,
+   "seam_in_orig": 5.6,
+   "seam_out_orig": 6.5
+  },
+  {
+   "index": 2,
+   "types": [
+    "hf_collapse",
+    "smear"
+   ],
+   "start_s": 97.0594,
+   "end_s": 97.4309,
+   "before": {
+    "hf_ratio_dev_db": -22.27,
+    "still_flagged": [
+     "hf_collapse",
+     "smear"
+    ]
+   },
+   "after": {
+    "hf_ratio_dev_db": -17.78,
+    "still_flagged": [
+     "smear"
+    ]
+   },
+   "seam_in": 9.8,
+   "seam_out": 2.5,
+   "seam_in_orig": 9.1,
+   "seam_out_orig": 2.4
+  }
+ ],
+ "untouched_residual_dbfs": -240.0,
+ "regions_total_before": 169,
+ "regions_total_after": 167
+}

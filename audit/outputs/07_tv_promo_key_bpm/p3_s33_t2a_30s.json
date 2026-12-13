@@ -1,0 +1,24 @@
+{
+  "brief": "07_tv_promo_key_bpm",
+  "mode": "t2a",
+  "prompt": "Ominous techno pulse, 128 BPM, key of F sharp minor, analog synths, cinematic tension",
+  "model": "stable-audio-3 medium (MLX runtime, post-trained ARC weights, stabilityai/stable-audio-3-optimized)",
+  "seed": 33,
+  "steps": 8,
+  "cfg": 1.0,
+  "duration": 30,
+  "init_audio": "",
+  "init_noise_level": null,
+  "inpaint_range": null,
+  "spec": {
+    "bpm": 128,
+    "key": "F# minor"
+  },
+  "note": "",
+  "gen_wall_s_reported": 5.67,
+  "peak_ram_reported": "3.89 GB",
+  "process_wall_s": 6.08,
+  "decoder_raw_peak": 1.259,
+  "decoder_raw_rms": 0.223,
+  "date": "2026-12-09 21:47"
+}

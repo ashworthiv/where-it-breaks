@@ -1,0 +1,25 @@
+{
+  "brief": "06_game_loop_bed",
+  "mode": "t2a",
+  "prompt": "Cozy fantasy village exploration music, acoustic guitar, flute, light hand percussion, 84 BPM, D major, gentle, seamless loop",
+  "model": "stable-audio-3 medium (MLX runtime, post-trained ARC weights, stabilityai/stable-audio-3-optimized)",
+  "seed": 33,
+  "steps": 8,
+  "cfg": 1.0,
+  "duration": 120,
+  "init_audio": "",
+  "init_noise_level": null,
+  "inpaint_range": null,
+  "spec": {
+    "bpm": 84,
+    "key": "D major",
+    "loop": true
+  },
+  "note": "",
+  "gen_wall_s_reported": 17.6,
+  "peak_ram_reported": "5.04 GB",
+  "process_wall_s": 17.94,
+  "decoder_raw_peak": 1.089,
+  "decoder_raw_rms": 0.164,
+  "date": "2026-12-09 21:45"
+}

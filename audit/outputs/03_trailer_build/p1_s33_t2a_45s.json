@@ -1,0 +1,27 @@
+{
+  "brief": "03_trailer_build",
+  "mode": "t2a",
+  "prompt": "Hybrid orchestral trailer, tense low string ostinato, synth pulse, 100 BPM, building riser into a massive braam hit, then silence, then a final stab",
+  "model": "stable-audio-3 medium (MLX runtime, post-trained ARC weights, stabilityai/stable-audio-3-optimized)",
+  "seed": 33,
+  "steps": 8,
+  "cfg": 1.0,
+  "duration": 45,
+  "init_audio": "",
+  "init_noise_level": null,
+  "inpaint_range": null,
+  "spec": {
+    "bpm": 100,
+    "hits": [
+      38.0,
+      44.0
+    ]
+  },
+  "note": "",
+  "gen_wall_s_reported": 12.19,
+  "peak_ram_reported": "4.01 GB",
+  "process_wall_s": 12.67,
+  "decoder_raw_peak": 1.188,
+  "decoder_raw_rms": 0.161,
+  "date": "2026-12-09 21:38"
+}

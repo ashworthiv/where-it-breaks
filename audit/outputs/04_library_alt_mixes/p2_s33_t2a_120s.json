@@ -1,0 +1,24 @@
+{
+  "brief": "04_library_alt_mixes",
+  "mode": "t2a",
+  "prompt": "Positive modern tech corporate track, 124 BPM, C major, plucks and pads, punchy drums, structured with intro and outro",
+  "model": "stable-audio-3 medium (MLX runtime, post-trained ARC weights, stabilityai/stable-audio-3-optimized)",
+  "seed": 33,
+  "steps": 8,
+  "cfg": 1.0,
+  "duration": 120,
+  "init_audio": "",
+  "init_noise_level": null,
+  "inpaint_range": null,
+  "spec": {
+    "bpm": 124,
+    "key": "C major"
+  },
+  "note": "",
+  "gen_wall_s_reported": 22.01,
+  "peak_ram_reported": "5.04 GB",
+  "process_wall_s": 22.45,
+  "decoder_raw_peak": 1.532,
+  "decoder_raw_rms": 0.231,
+  "date": "2026-12-09 21:42"
+}

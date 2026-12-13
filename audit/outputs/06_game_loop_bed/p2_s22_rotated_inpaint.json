@@ -1,0 +1,28 @@
+{
+  "brief": "06_game_loop_bed",
+  "mode": "loop-seam-inpaint",
+  "prompt": "Calm video game background loop, fingerpicked guitar, wooden flute, soft shaker, 84 BPM, D major",
+  "model": "stable-audio-3 medium (MLX runtime, post-trained ARC weights, stabilityai/stable-audio-3-optimized)",
+  "seed": 22,
+  "steps": 8,
+  "cfg": 1.0,
+  "duration": 120,
+  "init_audio": "audit/outputs/06_game_loop_bed/p2_s22_rotated.wav",
+  "init_noise_level": null,
+  "inpaint_range": [
+    58,
+    62
+  ],
+  "spec": {
+    "bpm": 84,
+    "key": "D major",
+    "loop": true
+  },
+  "note": "Rotate the loop by 60 s so the seam sits at 60 s, inpaint 58-62 s, rotate back.",
+  "gen_wall_s_reported": 19.76,
+  "peak_ram_reported": "5.99 GB",
+  "process_wall_s": 20.14,
+  "decoder_raw_peak": 0.488,
+  "decoder_raw_rms": 0.071,
+  "date": "2026-12-09 21:57"
+}

@@ -1,0 +1,389 @@
+{
+ "src": "audit/outputs/05_cutdowns_60_30_15_06/p1_s11_t2a_60s.wav",
+ "src_seconds": 60.0,
+ "src_lufs": -15.03,
+ "src_dbtp": 0.68,
+ "target_lufs": -15.03,
+ "tp_ceiling_dbtp": -1.0,
+ "prompt": "Uplifting acoustic pop, strummed acoustic guitar, claps, glockenspiel, warm bass, 96 BPM, G major, hopeful",
+ "seed_base": 2000,
+ "candidates": 4,
+ "analysis": {
+  "tempo": 95.7,
+  "prompt_bpm": 96.0,
+  "downbeat_phase": 3,
+  "downbeat_phase_scores": [
+   186.1,
+   213.5,
+   182.7,
+   337.2
+  ],
+  "downbeat_confidence": 0.367,
+  "first_downbeat_s": 2.508,
+  "n_downbeats": 23,
+  "assumptions": [
+   "4/4 meter",
+   "steady tempo (single global tempo estimate)"
+  ]
+ },
+ "cuts": [
+  {
+   "length_s": 30.0,
+   "target_s": 30.0,
+   "target_samples": 1323000,
+   "kind": "intro + hook",
+   "bar_s": 2.497,
+   "body_samples": 1234800,
+   "body_end_s": 28.0,
+   "ending_window_s": [
+    28.0,
+    30.0
+   ],
+   "segments": [
+    {
+     "src_start_s": 2.024,
+     "src_end_s": 5.016,
+     "out_start_s": 0.0,
+     "src": [
+      89259,
+      221206
+     ]
+    },
+    {
+     "src_start_s": 32.508,
+     "src_end_s": 57.516,
+     "out_start_s": 2.992,
+     "src": [
+      1433603,
+      2536456
+     ]
+    }
+   ],
+   "splices_out_s": [
+    2.992
+   ],
+   "first_span_src_start_s": 2.024,
+   "hit_s": 28.0,
+   "notes": [],
+   "body_bit_identical_to_source_outside_crossfades": true,
+   "ending_prompt": "Uplifting acoustic pop, strummed acoustic guitar, claps, glockenspiel, warm bass, 96 BPM, G major, hopeful, big final hit on the downbeat, last chord rings out",
+   "machine": {
+    "file": "cutdown/out/v1/p1_s11_hit28/30s/machine.wav",
+    "seed": 2000,
+    "mode": "open",
+    "ending_score": 100.0,
+    "last_onset_s": 27.991,
+    "last_onset_offset_from_beat_ms": -9.1,
+    "inpaint_frames": [
+     301,
+     323
+    ],
+    "inpaint_s": [
+     27.95683,
+     30.0
+    ],
+    "body_bit_identical_before_ending": true,
+    "samples": 1323000,
+    "length_exact": true,
+    "lufs": -15.08,
+    "dbtp": -1.15,
+    "sample_peak_dbfs": -1.16,
+    "tail_verdict": "fades/decays out",
+    "tail_last500ms_db": -45.7,
+    "tail_final50ms_db": -89.1,
+    "loudness": {
+     "lufs_in": -14.44,
+     "lufs": -15.08,
+     "dbtp": -1.15,
+     "gain_db": -0.59,
+     "limiter_max_gr_db": 1.73,
+     "limiter_pct_time_over_1db_gr": 0.35,
+     "spec_met": true
+    },
+    "hit": {
+     "hit_s": 28.0,
+     "nearest_strong_onset_s": 27.997,
+     "offset_ms": -3.3,
+     "strength_vs_median": 20.33
+    }
+   },
+   "naive": {
+    "file": "cutdown/out/v1/p1_s11_hit28/30s/naive.wav",
+    "fade_s": 2.0,
+    "samples": 1323000,
+    "length_exact": true,
+    "lufs": -15.07,
+    "dbtp": -1.15,
+    "sample_peak_dbfs": -1.16,
+    "tail_verdict": "ends (silent by end)",
+    "tail_last500ms_db": -59.2,
+    "tail_final50ms_db": -129.3,
+    "loudness": {
+     "lufs_in": -14.43,
+     "lufs": -15.07,
+     "dbtp": -1.15,
+     "gain_db": -0.6,
+     "limiter_max_gr_db": 1.23,
+     "limiter_pct_time_over_1db_gr": 0.23,
+     "spec_met": true
+    }
+   },
+   "candidates": [
+    {
+     "seed": 2000,
+     "mode": "open",
+     "render_wall_s": 11.07,
+     "raw": "cutdown/out/v1/p1_s11_hit28/30s/raw/seed2000_open.wav",
+     "inpaint_frames": [
+      301,
+      323
+     ],
+     "inpaint_s": [
+      27.95683,
+      30.0
+     ],
+     "runtime_mask_latents": [
+      301,
+      323,
+      323
+     ],
+     "level_match_gain": 1.0063,
+     "render_raw_peak": 1.118,
+     "body_bit_identical_before_ending": true,
+     "cmd": "fixer/sa3_float.py --dit medium --decoder same-l --prompt Uplifting acoustic pop, strummed acoustic guitar, claps, glockenspiel, warm bass, 96 BPM, G major, hopeful, big final hit on the downbeat, last chord rings out --init-audio cutdown/out/v1/p1_s11_hit28/30s/raw/init.wav --inpaint-range 27.956825396825398,30.00017006802721 --seconds 30.00017006802721 --seed 2000 --out cutdown/out/v1/p1_s11_hit28/30s/raw/seed2000_open.wav",
+     "metrics": {
+      "score": 100.0,
+      "parts": {
+       "decay": 1.0,
+       "on_beat": 1.0,
+       "dead_air": 1.0,
+       "peaks": 1.0,
+       "hit": 1.0
+      },
+      "weights": {
+       "decay": 0.3,
+       "on_beat": 0.2,
+       "dead_air": 0.15,
+       "peaks": 0.1,
+       "hit": 0.25
+      },
+      "ending_level_vs_body_db": 2.2,
+      "last200ms_vs_ending_peak_db": -49.1,
+      "trailing_near_silence_s": 0.14,
+      "last_onset_s": 27.991,
+      "last_onset_offset_from_beat_ms": -9.1,
+      "ending_peak_over_body_db": 0.98,
+      "hit": {
+       "hit_s": 28.0,
+       "nearest_strong_onset_s": 27.997,
+       "offset_ms": -3.3,
+       "strength_vs_median": 20.33
+      },
+      "silent_ending_gate": false
+     },
+     "file": "cutdown/out/v1/p1_s11_hit28/30s/candidates/seed2000_open.wav",
+     "delivered": {
+      "lufs_in": -14.44,
+      "lufs": -15.08,
+      "dbtp": -1.15,
+      "gain_db": -0.59,
+      "limiter_max_gr_db": 1.73,
+      "limiter_pct_time_over_1db_gr": 0.35,
+      "spec_met": true
+     }
+    },
+    {
+     "seed": 2001,
+     "mode": "anchor",
+     "render_wall_s": 11.54,
+     "raw": "cutdown/out/v1/p1_s11_hit28/30s/raw/seed2001_anchor.wav",
+     "inpaint_frames": [
+      301,
+      319
+     ],
+     "inpaint_s": [
+      27.95683,
+      29.62866
+     ],
+     "runtime_mask_latents": [
+      301,
+      319,
+      323
+     ],
+     "level_match_gain": 1.0064,
+     "render_raw_peak": 1.118,
+     "body_bit_identical_before_ending": true,
+     "cmd": "fixer/sa3_float.py --dit medium --decoder same-l --prompt Uplifting acoustic pop, strummed acoustic guitar, claps, glockenspiel, warm bass, 96 BPM, G major, hopeful, big final hit on the downbeat, last chord rings out --init-audio cutdown/out/v1/p1_s11_hit28/30s/raw/init.wav --inpaint-range 27.956825396825398,29.628662131519274 --seconds 30.00017006802721 --seed 2001 --out cutdown/out/v1/p1_s11_hit28/30s/raw/seed2001_anchor.wav",
+     "metrics": {
+      "score": 100.0,
+      "parts": {
+       "decay": 1.0,
+       "on_beat": 1.0,
+       "dead_air": 1.0,
+       "peaks": 1.0,
+       "hit": 1.0
+      },
+      "weights": {
+       "decay": 0.3,
+       "on_beat": 0.2,
+       "dead_air": 0.15,
+       "peaks": 0.1,
+       "hit": 0.25
+      },
+      "ending_level_vs_body_db": 2.1,
+      "last200ms_vs_ending_peak_db": -89.3,
+      "trailing_near_silence_s": 0.94,
+      "last_onset_s": 27.991,
+      "last_onset_offset_from_beat_ms": -9.1,
+      "ending_peak_over_body_db": -0.48,
+      "hit": {
+       "hit_s": 28.0,
+       "nearest_strong_onset_s": 27.997,
+       "offset_ms": -3.3,
+       "strength_vs_median": 28.07
+      },
+      "silent_ending_gate": false
+     },
+     "file": "cutdown/out/v1/p1_s11_hit28/30s/candidates/seed2001_anchor.wav",
+     "delivered": {
+      "lufs_in": -14.43,
+      "lufs": -15.07,
+      "dbtp": -1.15,
+      "gain_db": -0.6,
+      "limiter_max_gr_db": 1.23,
+      "limiter_pct_time_over_1db_gr": 0.19,
+      "spec_met": true
+     }
+    },
+    {
+     "seed": 2002,
+     "mode": "open",
+     "render_wall_s": 11.97,
+     "raw": "cutdown/out/v1/p1_s11_hit28/30s/raw/seed2002_open.wav",
+     "inpaint_frames": [
+      301,
+      323
+     ],
+     "inpaint_s": [
+      27.95683,
+      30.0
+     ],
+     "runtime_mask_latents": [
+      301,
+      323,
+      323
+     ],
+     "level_match_gain": 1.0065,
+     "render_raw_peak": 1.118,
+     "body_bit_identical_before_ending": true,
+     "cmd": "fixer/sa3_float.py --dit medium --decoder same-l --prompt Uplifting acoustic pop, strummed acoustic guitar, claps, glockenspiel, warm bass, 96 BPM, G major, hopeful, big final hit on the downbeat, last chord rings out --init-audio cutdown/out/v1/p1_s11_hit28/30s/raw/init.wav --inpaint-range 27.956825396825398,30.00017006802721 --seconds 30.00017006802721 --seed 2002 --out cutdown/out/v1/p1_s11_hit28/30s/raw/seed2002_open.wav",
+     "metrics": {
+      "score": 100.0,
+      "parts": {
+       "decay": 1.0,
+       "on_beat": 1.0,
+       "dead_air": 1.0,
+       "peaks": 1.0,
+       "hit": 1.0
+      },
+      "weights": {
+       "decay": 0.3,
+       "on_beat": 0.2,
+       "dead_air": 0.15,
+       "peaks": 0.1,
+       "hit": 0.25
+      },
+      "ending_level_vs_body_db": 1.9,
+      "last200ms_vs_ending_peak_db": -49.0,
+      "trailing_near_silence_s": 0.14,
+      "last_onset_s": 27.991,
+      "last_onset_offset_from_beat_ms": -9.1,
+      "ending_peak_over_body_db": -0.59,
+      "hit": {
+       "hit_s": 28.0,
+       "nearest_strong_onset_s": 27.997,
+       "offset_ms": -3.3,
+       "strength_vs_median": 19.34
+      },
+      "silent_ending_gate": false
+     },
+     "file": "cutdown/out/v1/p1_s11_hit28/30s/candidates/seed2002_open.wav",
+     "delivered": {
+      "lufs_in": -14.44,
+      "lufs": -15.07,
+      "dbtp": -1.15,
+      "gain_db": -0.59,
+      "limiter_max_gr_db": 1.24,
+      "limiter_pct_time_over_1db_gr": 0.2,
+      "spec_met": true
+     }
+    },
+    {
+     "seed": 2003,
+     "mode": "anchor",
+     "render_wall_s": 11.69,
+     "raw": "cutdown/out/v1/p1_s11_hit28/30s/raw/seed2003_anchor.wav",
+     "inpaint_frames": [
+      301,
+      319
+     ],
+     "inpaint_s": [
+      27.95683,
+      29.62866
+     ],
+     "runtime_mask_latents": [
+      301,
+      319,
+      323
+     ],
+     "level_match_gain": 1.0058,
+     "render_raw_peak": 1.242,
+     "body_bit_identical_before_ending": true,
+     "cmd": "fixer/sa3_float.py --dit medium --decoder same-l --prompt Uplifting acoustic pop, strummed acoustic guitar, claps, glockenspiel, warm bass, 96 BPM, G major, hopeful, big final hit on the downbeat, last chord rings out --init-audio cutdown/out/v1/p1_s11_hit28/30s/raw/init.wav --inpaint-range 27.956825396825398,29.628662131519274 --seconds 30.00017006802721 --seed 2003 --out cutdown/out/v1/p1_s11_hit28/30s/raw/seed2003_anchor.wav",
+     "metrics": {
+      "score": 98.1,
+      "parts": {
+       "decay": 1.0,
+       "on_beat": 1.0,
+       "dead_air": 1.0,
+       "peaks": 0.81,
+       "hit": 1.0
+      },
+      "weights": {
+       "decay": 0.3,
+       "on_beat": 0.2,
+       "dead_air": 0.15,
+       "peaks": 0.1,
+       "hit": 0.25
+      },
+      "ending_level_vs_body_db": 2.0,
+      "last200ms_vs_ending_peak_db": -89.0,
+      "trailing_near_silence_s": 0.84,
+      "last_onset_s": 27.985,
+      "last_onset_offset_from_beat_ms": -14.9,
+      "ending_peak_over_body_db": 1.93,
+      "hit": {
+       "hit_s": 28.0,
+       "nearest_strong_onset_s": 27.991,
+       "offset_ms": -9.1,
+       "strength_vs_median": 37.15
+      },
+      "silent_ending_gate": false
+     },
+     "file": "cutdown/out/v1/p1_s11_hit28/30s/candidates/seed2003_anchor.wav",
+     "delivered": {
+      "lufs_in": -14.39,
+      "lufs": -15.1,
+      "dbtp": -1.15,
+      "gain_db": -0.64,
+      "limiter_max_gr_db": 2.89,
+      "limiter_pct_time_over_1db_gr": 0.47,
+      "spec_met": true
+     }
+    }
+   ]
+  }
+ ],
+ "total_wall_s": 54.9,
+ "render_wall_s": 46.3
+}

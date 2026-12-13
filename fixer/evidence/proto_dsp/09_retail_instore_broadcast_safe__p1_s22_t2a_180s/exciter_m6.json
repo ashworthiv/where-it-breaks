@@ -1,0 +1,59 @@
+{
+ "method": "exciter",
+ "offset_db": -6.0,
+ "regions": [
+  {
+   "start_s": 83.7776,
+   "end_s": 84.1491,
+   "target": -4.51,
+   "gap_before": -1.17,
+   "gap_after": -0.87,
+   "added_rms_db": -48.1
+  },
+  {
+   "start_s": 84.3349,
+   "end_s": 84.6135,
+   "target": -4.89,
+   "gap_before": -6.09,
+   "gap_after": -3.98,
+   "added_rms_db": -51.4
+  },
+  {
+   "start_s": 87.9572,
+   "end_s": 88.2358,
+   "target": -3.43,
+   "gap_before": -13.37,
+   "gap_after": -7.23,
+   "added_rms_db": -49.8
+  },
+  {
+   "start_s": 89.3504,
+   "end_s": 89.8148,
+   "target": -3.75,
+   "gap_before": -1.07,
+   "gap_after": 0.05,
+   "added_rms_db": -50.3
+  },
+  {
+   "start_s": 92.1368,
+   "end_s": 92.5083,
+   "target": -3.53,
+   "gap_before": -0.65,
+   "gap_after": -0.53,
+   "added_rms_db": -48.9
+  },
+  {
+   "start_s": 95.2947,
+   "end_s": 95.6662,
+   "target": -4.91,
+   "gap_before": 0.25,
+   "gap_after": 0.44,
+   "added_rms_db": -46.9
+  }
+ ],
+ "outside_region_max_abs_diff": 0.0,
+ "snip_s": [
+  82.778,
+  96.666
+ ]
+}

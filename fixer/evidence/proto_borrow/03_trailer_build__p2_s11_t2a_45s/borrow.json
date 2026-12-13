@@ -1,0 +1,49 @@
+{
+ "file": "audit/outputs/03_trailer_build/p2_s11_t2a_45s.wav",
+ "bpm": 100.0,
+ "regions": 3,
+ "patched": 3,
+ "cleared": 3,
+ "new_hf_flags_total": 0,
+ "log": [
+  {
+   "t": 3.427,
+   "span_ms": 113,
+   "lag_beats": 2,
+   "lag_samples": 52920,
+   "env_corr": 0.621,
+   "donor_dev_db": -1.2,
+   "hf_gain": 1.86,
+   "dev_before": -11.9,
+   "dev_after": -8.3,
+   "status": "patched",
+   "still_flagged": false
+  },
+  {
+   "t": 5.841,
+   "span_ms": 113,
+   "lag_beats": -0.5,
+   "lag_samples": -13262,
+   "env_corr": 0.629,
+   "donor_dev_db": -0.5,
+   "hf_gain": 2.16,
+   "dev_before": -11.8,
+   "dev_after": -3.1,
+   "status": "patched",
+   "still_flagged": false
+  },
+  {
+   "t": 32.219,
+   "span_ms": 113,
+   "lag_beats": 2,
+   "lag_samples": 52888,
+   "env_corr": 0.654,
+   "donor_dev_db": 4.7,
+   "hf_gain": 0.65,
+   "dev_before": -14.3,
+   "dev_after": -0.0,
+   "status": "patched",
+   "still_flagged": false
+  }
+ ]
+}

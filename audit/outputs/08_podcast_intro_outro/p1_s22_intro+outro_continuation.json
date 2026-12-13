@@ -1,0 +1,28 @@
+{
+  "brief": "08_podcast_intro_outro",
+  "mode": "continuation",
+  "prompt": "Lo-fi indie, Rhodes electric piano, upright bass, brushed drums, 90 BPM, F major, warm and curious, podcast outro with a longer ending",
+  "model": "stable-audio-3 medium (MLX runtime, post-trained ARC weights, stabilityai/stable-audio-3-optimized)",
+  "seed": 22,
+  "steps": 8,
+  "cfg": 1.0,
+  "duration": 45,
+  "init_audio": "audit/outputs/08_podcast_intro_outro/p1_s22_intro_t2a.wav",
+  "init_noise_level": null,
+  "inpaint_range": [
+    15,
+    45
+  ],
+  "spec": {
+    "bpm": 90,
+    "key": "F major",
+    "lufs_target": -16
+  },
+  "note": "Outro made by continuing the intro (SA3 continuation) to test consistency.",
+  "gen_wall_s_reported": 9.32,
+  "peak_ram_reported": "3.98 GB",
+  "process_wall_s": 9.9,
+  "decoder_raw_peak": 1.068,
+  "decoder_raw_rms": 0.153,
+  "date": "2026-12-09 21:58"
+}

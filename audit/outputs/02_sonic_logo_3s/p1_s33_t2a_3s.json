@@ -1,0 +1,23 @@
+{
+  "brief": "02_sonic_logo_3s",
+  "mode": "t2a",
+  "prompt": "Short sonic logo, warm bright piano and soft mallets, four notes resolving to the tonic, Bb major, shimmer on the last note",
+  "model": "stable-audio-3 medium (MLX runtime, post-trained ARC weights, stabilityai/stable-audio-3-optimized)",
+  "seed": 33,
+  "steps": 8,
+  "cfg": 1.0,
+  "duration": 3,
+  "init_audio": "",
+  "init_noise_level": null,
+  "inpaint_range": null,
+  "spec": {
+    "key": "A# major"
+  },
+  "note": "",
+  "gen_wall_s_reported": 3.45,
+  "peak_ram_reported": "3.80 GB",
+  "process_wall_s": 3.81,
+  "decoder_raw_peak": 0.848,
+  "decoder_raw_rms": 0.105,
+  "date": "2026-12-09 21:34"
+}

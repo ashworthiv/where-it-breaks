@@ -1,0 +1,96 @@
+{
+ "source": "audit/outputs/09_retail_instore_broadcast_safe/p1_s22_t2a_180s.wav",
+ "prompt": "Feel-good nu-disco instrumental, 115 BPM, A minor, funky bass, disco strings, four-on-the-floor, no vocals",
+ "source_seed": 22,
+ "duration": 180.0,
+ "model": "SA3 medium, MLX, float out",
+ "crossfade_ms": 20.0,
+ "regions": [
+  {
+   "index": 0,
+   "types": [
+    "glitch",
+    "hf_collapse"
+   ],
+   "frames": [
+    902,
+    906
+   ],
+   "start_s": 83.7776,
+   "end_s": 84.1491,
+   "seed": 1024,
+   "level_match_gain": 0.9993,
+   "render_peak": 1.3322,
+   "cmd": "fixer/sa3_float.py --dit medium --decoder same-l --prompt Feel-good nu-disco instrumental, 115 BPM, A minor, funky bass, disco strings, four-on-the-floor, no vocals --init-audio audit/outputs/09_retail_instore_broadcast_safe/p1_s22_t2a_180s.wav --inpaint-range 83.777596,84.149116 --seconds 180 --seed 1024 --out fixer/runs/regen_bo4/09_retail_instore_broadcast_safe__p1_s22_t2a_180s/regions/r0_cand2.wav",
+   "candidates": 4,
+   "hf_gap_to_context_db": {
+    "before": 1.17,
+    "chosen": 0.66,
+    "all": [
+     0.66,
+     1.33,
+     1.44,
+     1.85
+    ]
+   }
+  },
+  {
+   "index": 1,
+   "types": [
+    "glitch",
+    "hf_collapse"
+   ],
+   "frames": [
+    992,
+    996
+   ],
+   "start_s": 92.1368,
+   "end_s": 92.5083,
+   "seed": 1124,
+   "level_match_gain": 0.9961,
+   "render_peak": 1.3322,
+   "cmd": "fixer/sa3_float.py --dit medium --decoder same-l --prompt Feel-good nu-disco instrumental, 115 BPM, A minor, funky bass, disco strings, four-on-the-floor, no vocals --init-audio audit/outputs/09_retail_instore_broadcast_safe/p1_s22_t2a_180s.wav --inpaint-range 92.136780,92.508299 --seconds 180 --seed 1124 --out fixer/runs/regen_bo4/09_retail_instore_broadcast_safe__p1_s22_t2a_180s/regions/r1_cand2.wav",
+   "candidates": 4,
+   "hf_gap_to_context_db": {
+    "before": 0.65,
+    "chosen": 1.82,
+    "all": [
+     1.82,
+     3.48,
+     3.94,
+     4.02
+    ]
+   }
+  },
+  {
+   "index": 2,
+   "types": [
+    "hf_collapse",
+    "smear"
+   ],
+   "frames": [
+    1026,
+    1030
+   ],
+   "start_s": 95.2947,
+   "end_s": 95.6662,
+   "seed": 1223,
+   "level_match_gain": 0.9995,
+   "render_peak": 1.3322,
+   "cmd": "fixer/sa3_float.py --dit medium --decoder same-l --prompt Feel-good nu-disco instrumental, 115 BPM, A minor, funky bass, disco strings, four-on-the-floor, no vocals --init-audio audit/outputs/09_retail_instore_broadcast_safe/p1_s22_t2a_180s.wav --inpaint-range 95.294694,95.666213 --seconds 180 --seed 1223 --out fixer/runs/regen_bo4/09_retail_instore_broadcast_safe__p1_s22_t2a_180s/regions/r2_cand1.wav",
+   "candidates": 4,
+   "hf_gap_to_context_db": {
+    "before": 0.25,
+    "chosen": 0.35,
+    "all": [
+     0.35,
+     0.6,
+     0.78,
+     1.96
+    ]
+   }
+  }
+ ],
+ "listen_gain_db": -2.28,
+ "fixed_peak": 1.159
+}

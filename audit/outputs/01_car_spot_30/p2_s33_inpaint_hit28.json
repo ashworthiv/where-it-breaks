@@ -1,0 +1,30 @@
+{
+  "brief": "01_car_spot_30",
+  "mode": "inpaint",
+  "prompt": "one huge final orchestral rock hit on the downbeat, then ring out, Upbeat cinematic indie rock for a car commercial, 120 BPM, A major, energetic drums, bright guitars, one big ending hit then ring out",
+  "model": "stable-audio-3 medium (MLX runtime, post-trained ARC weights, stabilityai/stable-audio-3-optimized)",
+  "seed": 33,
+  "steps": 8,
+  "cfg": 1.0,
+  "duration": 30,
+  "init_audio": "audit/outputs/01_car_spot_30/p2_s33_t2a_30s.wav",
+  "init_noise_level": null,
+  "inpaint_range": [
+    27.9,
+    30.0
+  ],
+  "spec": {
+    "bpm": 120,
+    "key": "A major",
+    "hits": [
+      28.0
+    ]
+  },
+  "note": "Inpaint 27.9-30.0 s asking for a logo hit at 28.0 s.",
+  "gen_wall_s_reported": 7.02,
+  "peak_ram_reported": "3.86 GB",
+  "process_wall_s": 7.53,
+  "decoder_raw_peak": 1.113,
+  "decoder_raw_rms": 0.132,
+  "date": "2026-12-09 21:37"
+}

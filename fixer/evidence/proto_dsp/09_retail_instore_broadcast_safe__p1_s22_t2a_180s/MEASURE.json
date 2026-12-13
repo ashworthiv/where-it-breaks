@@ -1,0 +1,423 @@
+{
+ "window_s": [
+  83.0,
+  96.0
+ ],
+ "context_hf_flatness": 0.479,
+ "rows": [
+  {
+   "version": "original",
+   "flags": {
+    "hf_collapse": 10,
+    "hiss_burst": 0,
+    "glitch": 4
+   },
+   "frames_9db_under_original_median": 34,
+   "worst_dev_db": [
+    -31.29,
+    -25.0,
+    -27.11,
+    -27.79,
+    -31.79,
+    -34.0
+   ],
+   "added_hf_flatness": NaN
+  },
+  {
+   "version": "eq_m6",
+   "flags": {
+    "hf_collapse": 9,
+    "hiss_burst": 0,
+    "glitch": 0
+   },
+   "frames_9db_under_original_median": 23,
+   "worst_dev_db": [
+    -5.34,
+    -3.56,
+    -4.94,
+    -3.24,
+    -3.64,
+    -5.13
+   ],
+   "added_hf_flatness": 0.441
+  },
+  {
+   "version": "eq_p0",
+   "flags": {
+    "hf_collapse": 16,
+    "hiss_burst": 0,
+    "glitch": 0
+   },
+   "frames_9db_under_original_median": 23,
+   "worst_dev_db": [
+    -0.54,
+    0.54,
+    -0.93,
+    0.23,
+    0.23,
+    -0.37
+   ],
+   "added_hf_flatness": 0.456
+  },
+  {
+   "version": "exciter_m6",
+   "flags": {
+    "hf_collapse": 9,
+    "hiss_burst": 0,
+    "glitch": 0
+   },
+   "frames_9db_under_original_median": 23,
+   "worst_dev_db": [
+    -5.46,
+    -3.88,
+    -5.23,
+    -2.01,
+    -3.95,
+    -4.17
+   ],
+   "added_hf_flatness": 0.4
+  },
+  {
+   "version": "exciter_p0",
+   "flags": {
+    "hf_collapse": 16,
+    "hiss_burst": 0,
+    "glitch": 0
+   },
+   "frames_9db_under_original_median": 23,
+   "worst_dev_db": [
+    -1.28,
+    0.61,
+    -1.24,
+    0.68,
+    0.39,
+    0.66
+   ],
+   "added_hf_flatness": 0.443
+  },
+  {
+   "version": "noise_m6",
+   "flags": {
+    "hf_collapse": 2,
+    "hiss_burst": 0,
+    "glitch": 0
+   },
+   "frames_9db_under_original_median": 24,
+   "worst_dev_db": [
+    -9.01,
+    -8.07,
+    -7.83,
+    -7.38,
+    -7.7,
+    -8.64
+   ],
+   "added_hf_flatness": 0.48
+  },
+  {
+   "version": "noise_p0",
+   "flags": {
+    "hf_collapse": 12,
+    "hiss_burst": 0,
+    "glitch": 0
+   },
+   "frames_9db_under_original_median": 23,
+   "worst_dev_db": [
+    -3.36,
+    -2.82,
+    -3.52,
+    -1.88,
+    -2.98,
+    -3.68
+   ],
+   "added_hf_flatness": 0.501
+  },
+  {
+   "version": "passage_exciter_m6",
+   "flags": {
+    "hf_collapse": 0,
+    "hiss_burst": 0,
+    "glitch": 0
+   },
+   "frames_9db_under_original_median": 0,
+   "worst_dev_db": [
+    -5.15,
+    -4.85,
+    -5.44,
+    -4.2,
+    -4.65,
+    -5.36
+   ],
+   "added_hf_flatness": 0.403
+  },
+  {
+   "version": "passage_exciter_m9",
+   "flags": {
+    "hf_collapse": 0,
+    "hiss_burst": 0,
+    "glitch": 0
+   },
+   "frames_9db_under_original_median": 0,
+   "worst_dev_db": [
+    -7.61,
+    -7.36,
+    -7.47,
+    -6.1,
+    -6.92,
+    -7.52
+   ],
+   "added_hf_flatness": 0.376
+  },
+  {
+   "version": "passage_hybrid_m6",
+   "flags": {
+    "hf_collapse": 0,
+    "hiss_burst": 0,
+    "glitch": 0
+   },
+   "frames_9db_under_original_median": 0,
+   "worst_dev_db": [
+    -5.32,
+    -5.23,
+    -5.06,
+    -5.27,
+    -5.21,
+    -5.53
+   ],
+   "added_hf_flatness": 0.322
+  },
+  {
+   "version": "passage_hybrid_m9",
+   "flags": {
+    "hf_collapse": 0,
+    "hiss_burst": 0,
+    "glitch": 0
+   },
+   "frames_9db_under_original_median": 0,
+   "worst_dev_db": [
+    -7.75,
+    -7.93,
+    -7.03,
+    -7.41,
+    -7.01,
+    -7.89
+   ],
+   "added_hf_flatness": 0.287
+  },
+  {
+   "version": "passage_noise_m6",
+   "flags": {
+    "hf_collapse": 0,
+    "hiss_burst": 0,
+    "glitch": 0
+   },
+   "frames_9db_under_original_median": 0,
+   "worst_dev_db": [
+    -8.57,
+    -8.85,
+    -8.32,
+    -8.89,
+    -8.28,
+    -8.85
+   ],
+   "added_hf_flatness": 0.488
+  },
+  {
+   "version": "passage_noise_m9",
+   "flags": {
+    "hf_collapse": 0,
+    "hiss_burst": 0,
+    "glitch": 0
+   },
+   "frames_9db_under_original_median": 16,
+   "worst_dev_db": [
+    -11.42,
+    -11.54,
+    -10.91,
+    -11.28,
+    -10.86,
+    -11.03
+   ],
+   "added_hf_flatness": 0.489
+  },
+  {
+   "version": "passage_sbr_m6",
+   "flags": {
+    "hf_collapse": 0,
+    "hiss_burst": 0,
+    "glitch": 0
+   },
+   "frames_9db_under_original_median": 0,
+   "worst_dev_db": [
+    -3.72,
+    -3.6,
+    -3.61,
+    -2.84,
+    -2.45,
+    0.53
+   ],
+   "added_hf_flatness": 0.12
+  },
+  {
+   "version": "passage_sbr_m9",
+   "flags": {
+    "hf_collapse": 0,
+    "hiss_burst": 0,
+    "glitch": 0
+   },
+   "frames_9db_under_original_median": 0,
+   "worst_dev_db": [
+    -4.28,
+    -5.94,
+    -5.27,
+    -2.7,
+    -4.57,
+    -0.23
+   ],
+   "added_hf_flatness": 0.089
+  },
+  {
+   "version": "passage_wide_hybrid_m6",
+   "flags": {
+    "hf_collapse": 0,
+    "hiss_burst": 0,
+    "glitch": 0
+   },
+   "frames_9db_under_original_median": 0,
+   "worst_dev_db": [
+    -5.06,
+    -5.16,
+    -4.99,
+    -5.12,
+    -5.54,
+    -5.52
+   ],
+   "added_hf_flatness": 0.306
+  },
+  {
+   "version": "passage_wide_hybrid_m9",
+   "flags": {
+    "hf_collapse": 0,
+    "hiss_burst": 0,
+    "glitch": 0
+   },
+   "frames_9db_under_original_median": 0,
+   "worst_dev_db": [
+    -7.6,
+    -7.82,
+    -7.0,
+    -7.32,
+    -7.47,
+    -7.99
+   ],
+   "added_hf_flatness": 0.284
+  },
+  {
+   "version": "passage_wide_noise_m6",
+   "flags": {
+    "hf_collapse": 0,
+    "hiss_burst": 0,
+    "glitch": 0
+   },
+   "frames_9db_under_original_median": 0,
+   "worst_dev_db": [
+    -8.17,
+    -8.86,
+    -8.55,
+    -8.16,
+    -8.61,
+    -8.56
+   ],
+   "added_hf_flatness": 0.463
+  },
+  {
+   "version": "passage_wide_noise_m9",
+   "flags": {
+    "hf_collapse": 0,
+    "hiss_burst": 0,
+    "glitch": 0
+   },
+   "frames_9db_under_original_median": 15,
+   "worst_dev_db": [
+    -10.99,
+    -11.5,
+    -11.01,
+    -10.59,
+    -11.19,
+    -10.61
+   ],
+   "added_hf_flatness": 0.464
+  },
+  {
+   "version": "passage_wide_sbr_m6",
+   "flags": {
+    "hf_collapse": 0,
+    "hiss_burst": 0,
+    "glitch": 0
+   },
+   "frames_9db_under_original_median": 0,
+   "worst_dev_db": [
+    -3.16,
+    -2.38,
+    -3.46,
+    -3.26,
+    -1.8,
+    0.64
+   ],
+   "added_hf_flatness": 0.105
+  },
+  {
+   "version": "passage_wide_sbr_m9",
+   "flags": {
+    "hf_collapse": 0,
+    "hiss_burst": 0,
+    "glitch": 0
+   },
+   "frames_9db_under_original_median": 0,
+   "worst_dev_db": [
+    -3.8,
+    -4.85,
+    -4.73,
+    -2.57,
+    -3.82,
+    0.32
+   ],
+   "added_hf_flatness": 0.086
+  },
+  {
+   "version": "sbr_m6",
+   "flags": {
+    "hf_collapse": 12,
+    "hiss_burst": 0,
+    "glitch": 0
+   },
+   "frames_9db_under_original_median": 23,
+   "worst_dev_db": [
+    -2.22,
+    -2.8,
+    -3.06,
+    -1.64,
+    -0.26,
+    1.76
+   ],
+   "added_hf_flatness": 0.108
+  },
+  {
+   "version": "sbr_p0",
+   "flags": {
+    "hf_collapse": 14,
+    "hiss_burst": 0,
+    "glitch": 0
+   },
+   "frames_9db_under_original_median": 23,
+   "worst_dev_db": [
+    0.13,
+    0.93,
+    -0.28,
+    -0.21,
+    3.66,
+    4.02
+   ],
+   "added_hf_flatness": 0.217
+  }
+ ]
+}

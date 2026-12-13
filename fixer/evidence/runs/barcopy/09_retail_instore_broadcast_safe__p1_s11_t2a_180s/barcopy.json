@@ -1,0 +1,25 @@
+{
+ "source": "audit/outputs/09_retail_instore_broadcast_safe/p1_s11_t2a_180s.wav",
+ "bpm_used": 115,
+ "beat_bpm_tracked": 114.8,
+ "events": [
+  {
+   "event": 0,
+   "start_s": 79.691,
+   "frames": 1,
+   "donor_bars": 2,
+   "gain": 0.713
+  },
+  {
+   "event": 1,
+   "start_s": 91.208,
+   "frames": 1,
+   "donor_bars": -1,
+   "gain": 1.038
+  }
+ ],
+ "v1_before": 21,
+ "v1_after": 20,
+ "v2_before": 2,
+ "v2_after": 1
+}
